@@ -49,6 +49,10 @@
 .seo-section-icon { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 8px; background: #e9f6f1; color: #087866; }
 .seo-section-heading h2 { font-size: 26px; font-weight: 600; line-height: 1.3; }
 .seo-reading-section > p { font-size: 18px; line-height: 1.85; color: #445b56; }
+.seo-article-header .seo-guide-byline { margin-top: 18px; font-size: 14px; line-height: 1.7; color: #526962; }
+.seo-guide-byline a { color: #087866; text-decoration: underline; text-underline-offset: 3px; }
+.seo-diligence-checklist { margin: 22px 0 0; padding-left: 24px; list-style: disc; color: #445b56; font-size: 17px; line-height: 1.8; }
+.seo-diligence-checklist li + li { margin-top: 10px; }
 .seo-questions { border-top: 1px solid #e1eae6; border-bottom: 1px solid #e1eae6; }
 .seo-content-page > section:not(.seo-article-header) { padding: 56px 24px; }
 .seo-question { padding: 24px 0; border-bottom: 1px solid #dce5e1; }

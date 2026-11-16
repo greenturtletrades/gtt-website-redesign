@@ -1,5 +1,7 @@
 # Website measurement
 
+Documentation status reviewed 16 November 2026. This remains the current measurement reference alongside [SEO positioning](SEO-POSITIONING.md). It describes the implementation prepared on 3 November; production collection, GA4 key-event settings and Search Console data still need the account-side verification described below. The public cookie banner alone does not establish that those account settings are complete.
+
 GA4 web stream: `G-Y3WJ7KXW9V`, supplied by the user on 3 November 2026.
 
 The Google tag is appended to the document head once after an explicit analytics acceptance. There is no Google script request before acceptance or after a stored rejection. Basic consent defaults deny analytics and all advertising purposes; acceptance grants only analytics storage. Google signals and personalised advertising remain disabled. Choices last up to 180 days and can be changed from Cookie settings in the marketing footer or the privacy page. After acceptance or rejection, the banner closes and no floating settings button remains. Reopening the controls and closing them returns keyboard focus to the original footer or privacy-page button. Rejection disables further collection and clears accessible `_ga` cookies. A storage failure preserves the choice for the current visit.

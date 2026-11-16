@@ -8,6 +8,8 @@ export type SeoContentPage = {
   description: string;
   keywords: string;
   intro: string;
+  updatedAt?: string;
+  preparedBy?: { name: string; href: string };
   sections: Array<{
     title: string;
     body: string;
@@ -15,6 +17,7 @@ export type SeoContentPage = {
     responsibilities?: Array<{ title: string; body: string }>;
     comparison?: Array<{ topic: string; retail: string; gtt: string }>;
     links?: Array<{ label: string; href: string }>;
+    checklist?: string[];
   }>;
   faqs: Array<{
     question: string;

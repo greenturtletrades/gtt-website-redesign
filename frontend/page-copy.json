@@ -44,6 +44,21 @@
             "label": "Apply for trader review",
             "href": "/traders/apply",
             "description": "Submit your CV and trading records. Applying does not guarantee selection, a contract or capital."
+          },
+          {
+            "label": "How trader evaluation works",
+            "href": "/trader-marketplace",
+            "description": "Separate record evidence, strategy review and a possible investor allocation."
+          },
+          {
+            "label": "Prepare for professional investor capital",
+            "href": "/investor-capital-for-traders",
+            "description": "Understand application evidence, agreements and the limits of applying."
+          },
+          {
+            "label": "Compare record review with a trading challenge",
+            "href": "/prop-firm-alternative",
+            "description": "Compare account structure, review conditions and proposed remuneration."
           }
         ]
       },
@@ -56,32 +71,32 @@
     ]
   },
   "/professional-investors": {
-    "title": "An alternative investment platform for professional clients",
+    "title": "Independent trading strategies for UK professional investors",
     "paragraphs": [
-      "Green Turtle Trades is developing an alternative investment platform for UK professional clients seeking access to reviewed independent trading strategies. We assess trader records and risk, filter trade instructions and calculate investor allocations, with approved orders executed at our designated broker. Investment management is intended to sit with the regulated host firm.",
+      "Finding an independent trading strategy is only the start. Professional investors need to understand the record, the risk behind the returns and how an allocation would be managed. Green Turtle Trades is developing a service that brings trader record review, allocation technology and broker execution into one proposed process for UK professional clients. The investment platform is not yet available.",
       "Clients fund directly with the designated broker, which holds client capital and executes approved trade instructions. GTT provides trader verification, trade filters, allocation calculations and reporting; it never holds client money. Client assessment and investment management are intended to sit with the regulated host firm. Account permissions, allocation records and withdrawals follow the agreed broker and client terms.",
       "We are onboarding traders now and welcome discussions with prospective UK professional clients. The investment platform is in development and is not yet available."
     ],
     "sections": [
       {
         "kicker": "Evidence before allocation",
-        "title": "Assess the strategy before the allocation",
-        "body": "Our approach to alternative investment management starts with the evidence behind a strategy: how its record was produced, the risk taken and how it could behave when copied. These guides explain the proposed process before you discuss an allocation.",
+        "title": "Assess the strategy before selecting an allocation",
+        "body": "A return chart cannot establish whether a strategy fits a mandate. Start with the source of the records, drawdowns and exposures, execution differences, costs and who is responsible for each decision. These guides explain what to ask before discussing the proposed service.",
         "links": [
           {
-            "label": "Alternative investment approach",
-            "href": "/alternative-investment-platform",
-            "description": "Understand strategy assessment, allocation controls and the roles of GTT, the broker and investment manager."
+            "label": "Trading strategy due diligence",
+            "href": "/trader-verification-guide",
+            "description": "Examine track records, risk consistency, execution and operational questions. Separate evidence from an approval decision."
           },
           {
-            "label": "Trader verification methodology",
-            "href": "/methodology",
-            "description": "See how broker statements, trade exports, drawdown and exposure inform the record review."
+            "label": "Allocations and the proposed account structure",
+            "href": "/alternative-investment-platform",
+            "description": "Understand GTT, the designated broker and intended investment manager, including mandate and execution constraints."
           },
           {
             "label": "Professional client eligibility",
             "href": "/professional-clients",
-            "description": "Read about client categorisation and assessment, with references to the FCA Handbook."
+            "description": "Read about client categorisation and assessment. An enquiry does not establish eligibility."
           }
         ]
       },
@@ -89,6 +104,39 @@
         "kicker": "Proposed fees",
         "title": "Illustrate annual investment fees and returns",
         "body": "Open the detailed fee illustration beneath the hurdle and high-water-mark explanations. Adjust total platform capital, its assumed annual trading return, hurdle and prior losses to recover. The management fee is calculated separately on total platform capital. Performance fees use eligible trading gains before that management charge. Each fee is deducted once to show the final gain, before VAT and tax. The illustration does not model actual quarterly payments or client-level reconciliations.",
+        "links": []
+      },
+      {
+        "kicker": "The proposed GTT service",
+        "title": "What we’re building for professional investors",
+        "body": "One coordinated route to assess independent trading strategies, agree allocations and understand your portfolio. These are the benefits we are designing the service around; the investment platform remains in development and is not yet available.",
+        "responsibilities": [
+          {
+            "title": "One coordinated route",
+            "body": "Bring strategy assessment, broker onboarding, reporting and support into a coherent process, with each provider’s responsibilities clearly explained."
+          },
+          {
+            "title": "Evidence before selection",
+            "body": "Compare trading records, risk history and review findings through a consistent framework. Selection would depend on the evidence, further assessment and agreed criteria."
+          },
+          {
+            "title": "One platform management fee",
+            "body": "One annual management fee, calculated on your total platform capital. Choosing more strategies would not add another platform management charge on that same capital.",
+            "note": "Performance fees, trading costs and applicable VAT remain separate."
+          },
+          {
+            "title": "Defined allocation choices",
+            "body": "Discuss your preferred strategy mix and defined adjustment rights within an agreed mandate. Final decisions, availability and timing would follow the investment manager and broker arrangements."
+          },
+          {
+            "title": "Oversight against the strategy",
+            "body": "Proposed monitoring would review whether trading behaviour stays consistent with the assessed approach, with a defined process for investigating and escalating exceptions."
+          },
+          {
+            "title": "A clearer portfolio view",
+            "body": "Planned consolidated reporting would bring together allocations, costs, performance and combined exposures, helping you examine how strategies relate to each other."
+          }
+        ],
         "links": []
       }
     ]
@@ -114,6 +162,34 @@
     "paragraphs": [
       "Follow the Green Turtle Trades university investment competition, student rankings and virtual portfolios across Scottish universities.",
       "The student competition uses virtual capital. Its rankings are separate from verified live trader records and do not establish eligibility for the proposed professional client investment service."
+    ]
+  },
+  "/contact": {
+    "title": "Contact Green Turtle Trades",
+    "paragraphs": [
+      "Contact Green Turtle Trades about trader applications, prospective professional investor discussions, Turtle Analytics or general support.",
+      "Green Turtle Trades Limited is an Edinburgh company, registered in Scotland as SC878660. You can email contact@greenturtletraders.co.uk or use the general contact form.",
+      "Trader onboarding and prospective UK professional-client discussions are open. The investment platform is in development and is not yet available. An enquiry does not establish eligibility or guarantee an allocation."
+    ],
+    "sections": [
+      {
+        "title": "Choose an enquiry route",
+        "body": "Read the relevant audience page before applying or enquiring. Use the general form below for support, company questions or other messages.",
+        "links": [
+          {
+            "label": "Trader requirements and applications",
+            "href": "/traders"
+          },
+          {
+            "label": "Professional investor information and enquiries",
+            "href": "/professional-investors"
+          },
+          {
+            "label": "Frequently asked questions",
+            "href": "/faqs"
+          }
+        ]
+      }
     ]
   }
 }

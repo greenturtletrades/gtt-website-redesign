@@ -96,11 +96,51 @@
 .gtt-tone-investor .gtt-card-icon { background: #ecfeff; border-color: #c5ecf3; color: #0e7490; }
 .gtt-card h3 { font-size: 19px; line-height: 1.4; font-weight: 650; margin: 0 0 8px; }
 .gtt-card p { font-size: 16px; line-height: 1.7; color: var(--gtt-muted); margin: 0; }
+.gtt-benefits { background: #f6faf9; scroll-margin-top: 104px; }
+.gtt-benefit-card { display: flex; flex-direction: column; }
+.gtt-benefit-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.gtt-benefit-card-top .gtt-card-icon { margin: 0; }
+.gtt-benefit-number { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #728983; }
+.gtt-benefit-card-featured { background: #effbfc; border-color: #a9dbe2; }
+.gtt-card .gtt-benefit-note { margin-top: 20px; padding-top: 16px; border-top: 1px solid #b9e2e7; color: #185a65; font-size: 14px; line-height: 1.65; }
 .gtt-card-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; }
 .gtt-guide-card { display: flex; flex-direction: column; text-decoration: none; transition: border-color 150ms, background-color 150ms; }
 .gtt-guide-card:hover { border-color: var(--gtt-accent); background: #f8fbfb; }
 .gtt-guide-card:focus-visible { outline: 2px solid var(--gtt-accent); outline-offset: 4px; }
 .gtt-guide-card .gtt-card-link { padding-top: 20px; margin-top: auto; color: var(--gtt-dark-teal); font-size: 15px; font-weight: 600; }
+
+/* One-time reveals guide the eye through audience cards. Content is
+   visible by default, including when observation or animation is unavailable. */
+.gtt-resource-motion { background: radial-gradient(ellipse at top left, #f0fdfa 0%, transparent 55%), #fff; }
+.gtt-card-motion .gtt-motion-card { position: relative; overflow: hidden; transition: border-color 180ms, background-color 180ms, box-shadow 220ms, transform 220ms; }
+.gtt-card-motion .gtt-motion-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gtt-teal), var(--gtt-cyan)); transform: scaleX(0); transform-origin: left; transition: transform 240ms; }
+.gtt-resource-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border: 1px solid #cce9df; border-radius: 12px; color: var(--gtt-dark-teal); background: linear-gradient(140deg, #e8f8f3, #ecfeff); }
+.gtt-motion-icon svg, .gtt-card-motion .gtt-card-link svg { transition: transform 220ms; }
+.gtt-card-motion .gtt-motion-card.is-card-revealed { animation: gtt-resource-arrive 560ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--gtt-card-delay, 0ms) backwards; }
+.gtt-card-motion .is-card-revealed .gtt-motion-icon svg { animation: gtt-resource-icon-arrive 600ms ease-out var(--gtt-card-delay, 0ms) backwards; }
+.gtt-card-motion .gtt-motion-card:focus-visible { animation: none; border-color: var(--gtt-accent); box-shadow: 0 12px 28px -20px #0f766e66; }
+.gtt-card-motion .gtt-motion-card:focus-visible::before { transform: scaleX(1); }
+.gtt-card-motion .gtt-motion-card:focus-visible .gtt-card-link svg { transform: translateX(4px); }
+@media (hover: hover) and (pointer: fine) {
+  .gtt-card-motion .gtt-motion-card:hover { border-color: var(--gtt-accent); transform: translateY(-4px); box-shadow: 0 16px 32px -22px #0f766e66; }
+  .gtt-card-motion .gtt-motion-card:hover::before { transform: scaleX(1); }
+  .gtt-card-motion .gtt-motion-card:hover .gtt-motion-icon svg { transform: translateY(-2px) rotate(-6deg); }
+  .gtt-card-motion .gtt-motion-card:hover .gtt-card-link svg { transform: translateX(4px); }
+}
+@keyframes gtt-resource-arrive {
+  from { opacity: 0.25; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gtt-resource-icon-arrive {
+  from { transform: rotate(-12deg) scale(0.85); }
+  to { transform: rotate(0) scale(1); }
+}
+@media (max-width: 700px) {
+  .gtt-card-motion .gtt-motion-card { --gtt-card-delay: 0ms !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gtt-card-motion .gtt-motion-card, .gtt-card-motion .gtt-motion-card::before, .gtt-card-motion .gtt-motion-icon svg, .gtt-card-motion .gtt-card-link svg { animation: none !important; transition: none; transform: none !important; }
+}
 .gtt-section-toprow { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 36px; }
 .gtt-section-toprow .home-section-heading { margin: 0; }
 .gtt-section-toprow .home-section-heading h2 { margin-bottom: 0; }

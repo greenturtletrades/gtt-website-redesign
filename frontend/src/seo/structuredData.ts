@@ -26,6 +26,7 @@ export function buildStructuredData(view: ViewType) {
     url: canonical,
     name: metadata.title,
     description: metadata.description,
+    ...(page?.updatedAt ? { dateModified: page.updatedAt } : {}),
     ...(metadata.audience ? { audience: { "@type": "Audience", audienceType: metadata.audience } } : {}),
     isPartOf: { "@id": seo.website["@id"] },
     publisher: { "@id": seo.organization["@id"] },

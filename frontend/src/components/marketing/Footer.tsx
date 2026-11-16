@@ -208,6 +208,12 @@ export function Footer({ onNavigate }: FooterProps) {
               >
                 Verified Traders
               </NavigationLink>
+              <NavigationLink view="seo-trader-verification-guide"
+                onClick={() => onNavigate && onNavigate("seo-trader-verification-guide")}
+                className="block text-slate-400 hover:text-teal-400 transition-colors text-left"
+              >
+                Strategy Due Diligence
+              </NavigationLink>
               <NavigationLink view="seo-methodology"
                 onClick={() => onNavigate && onNavigate("seo-methodology")}
                 className="block text-slate-400 hover:text-teal-400 transition-colors text-left"

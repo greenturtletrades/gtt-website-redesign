@@ -43,12 +43,14 @@ export type ViewType =
 export const SITE_URL = "https://greenturtletraders.co.uk";
 
 const redirectPaths: Record<string, string> = {
+  "/about-us": "/about",
   "/what-is-green-turtle-trades": "/green-turtle-trades",
   "/green-turtle-traders": "/green-turtle-trades",
   "/what-is-green-turtle-traders": "/green-turtle-trades",
   "/investment-competition": "/university-competition",
   "/student-investing-competition": "/university-competition",
   "/virtual-trading-competition": "/university-competition",
+  "/traders-leaderboard": "/university-competition",
   "/trader-application": "/traders/apply",
   "/trader-application-status": "/traders",
   "/for-traders": "/traders",
@@ -111,18 +113,6 @@ export function getViewFromPath(pathname: string): ViewType {
 
   if (normalizedPath === "/admin") {
     return "admin-dashboard";
-  }
-
-  if (
-    normalizedPath === "/about-us" ||
-    normalizedPath === "/what-is-green-turtle-trades" ||
-    normalizedPath === "/green-turtle-traders" ||
-    normalizedPath === "/what-is-green-turtle-traders" ||
-    normalizedPath === "/traders-leaderboard"
-  ) {
-    if (normalizedPath === "/about-us") return "about";
-    if (normalizedPath === "/traders-leaderboard") return "turtle-traders";
-    return "seo-green-turtle-trades";
   }
 
   const match = Object.entries(viewPaths).find(([, path]) => path === normalizedPath);

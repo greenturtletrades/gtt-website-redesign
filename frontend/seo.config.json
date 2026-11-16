@@ -94,8 +94,8 @@
       "audience": "Independent traders with verifiable trading records"
     },
     "/professional-investors": {
-      "title": "Alternative Investment Platform for Professional Clients | GTT",
-      "description": "Explore independent trading strategies, record verification, allocations and proposed fees for UK professional clients. Open to discussions; platform not yet available.",
+      "title": "Trading Strategies for Professional Investors | GTT",
+      "description": "Explore independent trading strategies, record review, proposed allocations and monitoring for UK professional clients. GTT’s investment service is in development.",
       "audience": "Professional clients"
     },
     "/faqs": {
@@ -179,8 +179,9 @@
       "description": "Risk/reward ratio in trading explained: planned risk, potential reward, realised average win/loss, win rate, expectancy, and how Turtle Analytics reviews risk/reward."
     },
     "/trader-verification-guide": {
-      "title": "Trader Verification Guide | Green Turtle Trades",
-      "description": "Trader verification guide explaining verified trading records, data sources, screenshots, public summaries, private raw data, risk metrics, and Green Turtle Trades methodology."
+      "title": "Trading Strategy Due Diligence & Verification | GTT",
+      "description": "A professional investor’s guide to trading strategy due diligence: track records, drawdown, execution, operational controls and the limits of verification.",
+      "audience": "UK professional investors and independent traders preparing records for review"
     },
     "/mt4-mt5-trading-journal": {
       "title": "MT4 and MT5 Trading Journal | Green Turtle Trades",
@@ -273,7 +274,8 @@
       "Risk disclosure": "/risk-disclosure",
       "What is a professional client?": "/professional-clients",
       "Alternative investment platform": "/alternative-investment-platform",
-      "Copy trading platform": "/copy-trading-platform"
+      "Copy trading platform": "/copy-trading-platform",
+      "Trading strategy due diligence": "/trader-verification-guide"
     },
     "status": "We are onboarding traders now and welcome discussions with prospective UK professional clients. The investment platform is in development and is not yet available."
   },

@@ -24,8 +24,9 @@ export function SeoContentPage({ view, onNavigate }: SeoContentPageProps) {
   const copyGuide = view === "seo-copy-trading-platform";
   const eligibilityGuide = view === "seo-professional-clients";
   const alternativeGuide = view === "seo-alternative-investment-platform";
+  const diligenceGuide = view === "seo-trader-verification-guide";
   const serviceGuide = copyGuide || eligibilityGuide || alternativeGuide || ["seo-methodology", "seo-trader-verification-guide", "seo-verified-traders"].includes(view);
-  const investorFirst = alternativeGuide || eligibilityGuide;
+  const investorFirst = alternativeGuide || eligibilityGuide || diligenceGuide;
   const traderHref = "/traders";
   const investorHref = "/professional-investors";
   const primaryHref = commercial ? (investorFirst ? investorHref : traderHref) : "/turtle-analytics";
@@ -116,13 +117,14 @@ export function SeoContentPage({ view, onNavigate }: SeoContentPageProps) {
     .filter(([, href]) => href !== getPathForView(view));
 
   const featureIcons = [ShieldCheck, BarChart3, LineChart, CheckCircle2];
+  const updatedLabel = page.updatedAt ? new Date(page.updatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : null;
 
   return (
     <div className={`seo-content-page${serviceGuide ? " seo-copy-guide" : ""} min-h-screen bg-white pt-20 text-slate-950`}>
       <section className="seo-article-header">
         <div className="seo-article-header-inner">
           <div>
-          {serviceGuide && <NavigationLink view="landing" onClick={() => onNavigate("landing")} className="seo-guide-back">Green Turtle Trades <span aria-hidden="true">/</span> {eligibilityGuide ? "Professional clients" : alternativeGuide ? "Alternative investments" : "How it works"}</NavigationLink>}
+          {serviceGuide && <NavigationLink view="landing" onClick={() => onNavigate("landing")} className="seo-guide-back">Green Turtle Trades <span aria-hidden="true">/</span> {eligibilityGuide ? "Professional clients" : alternativeGuide ? "Alternative investments" : diligenceGuide ? "Strategy due diligence" : "How it works"}</NavigationLink>}
           <div className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-teal-700">
             {page.eyebrow}
           </div>
@@ -132,6 +134,7 @@ export function SeoContentPage({ view, onNavigate }: SeoContentPageProps) {
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-800">
             {page.intro}
           </p>
+          {page.preparedBy && <p className="seo-guide-byline">Publisher: <a href={page.preparedBy.href} onClick={event => followLocalLink(event, page.preparedBy!.href)}>{page.preparedBy.name}</a>{updatedLabel && <> · Updated <time dateTime={page.updatedAt}>{updatedLabel}</time></>}</p>}
           {serviceGuide && <p className="seo-guide-status"><span className="seo-guide-status-dot" aria-hidden="true" /><span>{seo.companyProfile.status}</span></p>}
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -179,6 +182,7 @@ export function SeoContentPage({ view, onNavigate }: SeoContentPageProps) {
                 <h2>{section.title}</h2>
               </div>
               <p>{section.body}</p>
+              {section.checklist && <ul className="seo-diligence-checklist">{section.checklist.map(item => <li key={item}>{item}</li>)}</ul>}
               {section.flow && <ol className="seo-guide-flow" aria-label="Proposed trade copying process">
                 {section.flow.map((step, stepIndex) => <li key={step.title}>
                   <span className="seo-guide-step-number" aria-hidden="true">{stepIndex + 1}</span>

@@ -67,7 +67,7 @@ export function TradersPage({ onNavigate }: { onNavigate?: Navigate }) {
       </div>
     </section>
 
-    <AudienceResources section={copy["/traders"].sections[0]} id="trader-platform-title" onNavigate={onNavigate} />
+    <AudienceResources section={copy["/traders"].sections[0]} id="trader-platform-title" onNavigate={onNavigate} animated />
 
     <section className="gtt-section" aria-labelledby="copy-title">
       <div className="home-section-inner gtt-narrow">

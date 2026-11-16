@@ -15,6 +15,16 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('ass
  const module={exports:{}};
  vm.runInNewContext(compiled.code,{module,exports:module.exports,require:p=>p.endsWith('.json')?require(path.resolve(root,'src/seo',p)):modules[p.replace('./','')],document,URL,console});modules[name]=module.exports;
  }
+ // Browser aliases must lead to the same pages and canonicals as the HTTP redirects.
+ const aliases=fs.readFileSync(path.join(root,'public/_redirects'),'utf8').split('\n').map(line=>line.trim().split(/\s+/)).filter(parts=>parts[2]==='301'&&parts[0]!=='/index.html');
+ for(const [from,to] of aliases){
+ assert.equal(modules.routes.getRedirectPathForPath(from),to,from+' browser redirect target');
+ assert.equal(modules.routes.getRedirectPathForPath(from+'/'),to,from+' trailing-slash browser target');
+ const view=modules.routes.getViewFromPath(from);
+ assert.equal(view,modules.routes.getViewFromPath(to),from+' destination view');
+ modules.metadata.applySeoMetadata(view);
+ assert.equal(document.head.querySelector('link[rel="canonical"]').attrs.href,config.siteUrl+to,from+' runtime canonical');
+ }
  for(const [route,meta] of Object.entries(config.routes)){
  const html=fs.readFileSync(path.join(root,'build',route.slice(1),'index.html'),'utf8');const head=html.match(/<head>([\s\S]*?)<\/head>/)[1];
  assert.equal((head.match(/rel="canonical"/g)||[]).length,1,route);
@@ -44,10 +54,32 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('ass
  for(const page of visible.filter(page=>config.routes[page.route])) {
    const html=fs.readFileSync(path.join(root,'build',page.route.slice(1),'index.html'),'utf8');
    const encode=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-   for(const text of [page.intro,...page.sections.map(section=>section.body),...page.faqs.map(faq=>faq.answer)]) assert(html.includes(encode(text)),page.route+' initial/visible copy mismatch');
+   const sectionText=page.sections.flatMap(section=>[section.title,section.body,...(section.checklist||[]),...(section.responsibilities||[]).flatMap(item=>[item.title,item.body])]);
+   for(const text of [page.intro,...sectionText,...page.faqs.map(faq=>faq.answer)]) assert(html.includes(encode(text)),page.route+' initial/visible copy mismatch');
+   if(page.updatedAt){
+     assert.match(page.updatedAt,/^\d{4}-\d{2}-\d{2}$/);
+     assert(html.includes('datetime="'+page.updatedAt+'"'),page.route+' missing visible update date');
+     const graph=JSON.parse(html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
+     assert.equal(graph['@graph'].find(node=>node['@id']===config.siteUrl+page.route+'#webpage').dateModified,page.updatedAt,page.route+' modification date');
+   }
+   if(page.preparedBy){assert(config.routes[page.preparedBy.href],page.route+' publisher route');assert(html.includes('<a href="'+encode(page.preparedBy.href)+'">'+encode(page.preparedBy.name)+'</a>'),page.route+' publisher link');}
+   for(const link of page.sections.flatMap(section=>section.links||[])){
+     if(link.href.startsWith('/')) assert(config.routes[link.href],page.route+' link must use a configured canonical route: '+link.href);
+     assert(html.includes('<a href="'+encode(link.href)+'">'+encode(link.label)+'</a>'),page.route+' missing initial article link: '+link.href);
+   }
    const graph=JSON.parse(html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
    const faq=graph['@graph'].find(node=>node['@type']==='FAQPage');assert(faq,page.route+' missing matching FAQ schema');
    assert.deepEqual(faq.mainEntity.map(item=>item.acceptedAnswer.text),page.faqs.map(item=>item.answer));
+ }
+ for(const [route,copy] of Object.entries(require('../page-copy.json'))){
+   assert(config.routes[route],route+' shared primary-page copy needs route metadata');
+   const html=fs.readFileSync(path.join(root,'build',route.slice(1),'index.html'),'utf8');
+   const encode=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+   for(const text of [copy.title,...copy.paragraphs,...(copy.sections||[]).flatMap(section=>[section.title,section.body,...(section.responsibilities||[]).flatMap(item=>[item.title,item.body,...(item.note?[item.note]:[])])])]) assert(html.includes(encode(text)),route+' missing shared primary-page copy');
+   for(const link of (copy.sections||[]).flatMap(section=>section.links||[])){
+     if(link.href.startsWith('/')) assert(config.routes[link.href],route+' resource link must use a configured canonical route: '+link.href);
+     assert(html.includes('<a href="'+encode(link.href)+'">'+encode(link.label)+'</a>'),route+' missing initial resource link: '+link.href);
+   }
  }
  const summary=require('./generate-ai-summary.cjs').buildAiSummary();
  assert.equal(fs.readFileSync(path.join(root,'public/llms.txt'),'utf8'),summary);

@@ -75,7 +75,7 @@
       "eyebrow": "Trading Analytics",
       "description": "Trading analytics helps traders review trade history, expectancy, win rate, profit factor, drawdown, risk per trade, holding time, and performance behaviour with clearer data.",
       "keywords": "trading analytics, trading performance analytics, trading analytics platform, trade analytics, trading performance analysis, trader analytics, trading statistics, Turtle Analytics",
-      "intro": "Trading analytics turns trade history into evidence. Green Turtle Trades gives traders a clearer way to understand performance by connecting account history, journal records, risk metrics, and Turtle Analytics dashboards.",
+      "intro": "Trading analytics examines historical records to understand where gains, losses and risk came from. This guide explains how to prepare a review, interpret common metrics and distinguish analysis from proof of a live trading record. Turtle Analytics is a supporting product, separate from GTT’s proposed professional-client investment service.",
       "sections": [
         {
           "title": "What trading analytics means",
@@ -87,19 +87,55 @@
         },
         {
           "title": "Performance data built around real trading history",
-          "body": "Good trading analytics should explain what is happening across actual trades, not rely on screenshots or headline returns. Turtle Analytics reviews recorded trade history so traders can understand where performance is strong, where risk is too high, and which behaviours need attention."
+          "body": "Start by recording the account currency, dates, data source and whether the sample includes open positions. Reconcile deposits and withdrawals with changes in equity, identify duplicate executions and state whether costs are included. Comparing two periods only makes sense if the calculation basis is consistent. Imported files can support a private review, but an import alone is not independent verification of a broker account.",
+          "links": [
+            {
+              "label": "Read the data and calculation methodology",
+              "href": "/methodology"
+            }
+          ]
         },
         {
           "title": "Core analytics metrics",
-          "body": "Useful trading analytics include expectancy, win rate, R-multiple, profit factor, average win, average loss, risk/reward, risk per trade, drawdown, holding time, trade count, best trade, worst trade, sample size, and consistency."
+          "body": "Use several measures together: win rate, average win and loss, expectancy, profit factor, drawdown, holding time and sample size. For a hypothetical sample with a 50% win rate, £120 average win and £70 average loss, expectancy is (0.50 × £120) − (0.50 × £70) = £25 per trade before costs if those inputs exclude costs. This describes the sample’s average, not a promised outcome for the next trade. A small number of trades or one outlier can make a positive average unreliable.",
+          "links": [
+            {
+              "label": "See the expectancy calculation",
+              "href": "/trading-expectancy"
+            },
+            {
+              "label": "Interpret profit factor alongside losses",
+              "href": "/profit-factor-trading"
+            }
+          ]
         },
         {
           "title": "Risk-adjusted performance",
-          "body": "Raw P/L can be misleading if it was produced by oversized positions, high leverage, or a single outlier trade. Green Turtle Trades reviews performance alongside drawdown, open exposure, stop-loss behaviour, leverage where available, and risk consistency."
+          "body": "Review whether gains were concentrated in a few trades, supported by increasing leverage or accompanied by large open losses. Compare drawdown and exposure over the same period as the reported return. A high win rate does not establish a strong strategy if occasional losses outweigh the gains, and a balance-only chart can conceal risk in open positions.",
+          "links": [
+            {
+              "label": "Review drawdown and recovery",
+              "href": "/trading-drawdown"
+            },
+            {
+              "label": "Assess trading risk and exposure",
+              "href": "/trading-risk-management"
+            }
+          ]
         },
         {
           "title": "Data sources for analytics",
-          "body": "Turtle Analytics can support analytics workflows from journal records, platform activity, MetaTrader-connected MT4 and MT5 history, Trading 212 history, and CSV imports where available. Public summaries should always make the data source and calculation method clear."
+          "body": "State whether records come from a journal, uploaded broker history, a supported account connection or virtual competition activity. Access and supported import formats depend on the product shown in Turtle Analytics. Keep live, demo and competition samples separate, and record missing fields rather than treating them as zero. Use the product’s current availability and setup instructions instead of assuming every broker connection is supported.",
+          "links": [
+            {
+              "label": "Check Turtle Analytics product access",
+              "href": "/turtle-analytics"
+            },
+            {
+              "label": "Understand evidence strength and verification",
+              "href": "/verified-traders"
+            }
+          ]
         },
         {
           "title": "Realised and unrealised performance",
@@ -111,7 +147,13 @@
         },
         {
           "title": "Trading analytics for evaluation",
-          "body": "Green Turtle Trades uses analytics to support clearer trader evaluation. Verified summaries, competition rankings, and future trader-backed investing workflows should be based on structured performance evidence rather than unsupported claims."
+          "body": "A useful review ends with questions that can be checked against the records: which conditions produced losses, whether risk increased after a losing period, and how sensitive results are to costs or one exceptional trade. Analytics can support those questions without predicting market prices. The proposed investment service requires separate live-record and strategy assessment; private analytics results or a virtual leaderboard position are not approval for investor allocations.",
+          "links": [
+            {
+              "label": "Prepare a trader verification review",
+              "href": "/trader-verification-guide"
+            }
+          ]
         }
       ],
       "faqs": [
@@ -129,7 +171,7 @@
         },
         {
           "question": "Can Turtle Analytics use MT4 or MT5 history?",
-          "answer": "Turtle Analytics supports MetaTrader-connected workflows for MT4 and MT5 traders, alongside Trading 212 history and CSV import workflows where available."
+          "answer": "Check the current Turtle Analytics page for supported connections, import formats and product access. Label MetaTrader or uploaded history by its source, keep live and demo records separate, and do not treat an uploaded file alone as independent broker verification."
         },
         {
           "question": "Does Turtle Analytics predict market prices?",
@@ -322,7 +364,13 @@
         },
         {
           "title": "What verification means",
-          "body": "Verification means a trading record is supported by platform-recorded activity, connected account data, imported broker history, MetaTrader-connected history, or in-house competition execution records. It does not mean Green Turtle Trades guarantees future performance or labels any trader as risk-free."
+          "body": "Always ask what was checked and against which source. A connected live broker record, an uploaded statement, a manually entered journal and a virtual competition record provide different kinds of evidence. The verification label should identify that distinction and the period covered. Imported data can support analysis without carrying the same evidence strength as a confirmed account connection; none of these labels by itself approves a strategy for client capital.",
+          "links": [
+            {
+              "label": "Read the verification evidence guide",
+              "href": "/trader-verification-guide"
+            }
+          ]
         },
         {
           "title": "Data source labels",
@@ -338,7 +386,7 @@
         },
         {
           "title": "Duplicate and incomplete records",
-          "body": "Good verification should handle duplicate trades, missing identifiers, incomplete exits, stale market marks, and mismatched account totals. The goal is to avoid counting the same trade twice or mixing incompatible data sources."
+          "body": "Check that trades belong to the same account and reporting period, that deposits and withdrawals are identified, and that partial closes or duplicate executions are not counted twice. For example, a balance rising from £50,000 to £60,000 after a £15,000 deposit does not demonstrate a £10,000 trading gain: the balance change less that deposit is minus £5,000 before other adjustments. This is a cash-flow reconciliation example, not a return calculation or an actual GTT client result. Open positions, costs and further cash flows still need review."
         },
         {
           "title": "Performance without exposing raw trades",
@@ -350,14 +398,30 @@
         },
         {
           "title": "Connected to methodology",
-          "body": "The Green Turtle Trades methodology explains how data sources, realised and unrealised P/L, risk labels, duplicate trade handling, public summaries, and competition calculations should be treated. Verified trader pages should stay aligned with that methodology."
+          "body": "Use the methodology to understand the data labels, realised and unrealised P/L, risk measures and duplicate-trade treatment. Keep competition calculations in their stated virtual-capital context. A prospective investor should be able to distinguish what is measured, how it is calculated and what further strategy or operational assessment remains before an allocation could be considered.",
+          "links": [
+            {
+              "label": "Read metric definitions and limitations",
+              "href": "/methodology"
+            },
+            {
+              "label": "Explore the trader evaluation questions",
+              "href": "/trader-marketplace"
+            }
+          ]
         },
         {
           "title": "Review for professional client accounts",
           "body": "The proposed investment service considers verified live records alongside strategy review and the regulated host's assessment. A public profile or competition ranking alone is not approval for client money. Investors can review the proposed assessment and allocation process; independent traders can prepare their records for onboarding.",
           "links": [
-            { "label": "Strategy assessment for professional investors", "href": "/alternative-investment-platform" },
-            { "label": "Trader onboarding and record requirements", "href": "/traders" }
+            {
+              "label": "Strategy assessment for professional investors",
+              "href": "/alternative-investment-platform"
+            },
+            {
+              "label": "Trader onboarding and record requirements",
+              "href": "/traders"
+            }
           ]
         },
         {
@@ -368,7 +432,7 @@
       "faqs": [
         {
           "question": "What is a verified trader?",
-          "answer": "A verified trader is a trader whose performance can be reviewed through platform-recorded activity, connected account data, imported broker history, MetaTrader-connected records, or in-house competition execution data rather than unsupported claims alone."
+          "answer": "A verification claim should state which trading record was checked, the data source and the period covered. Connected live history, uploaded records, journal entries and virtual competition results have different evidence strength. A label does not establish suitability, guarantee returns or approve an investor allocation."
         },
         {
           "question": "Are trading screenshots enough to verify a trader?",
@@ -407,19 +471,49 @@
       "eyebrow": "Trader applications",
       "description": "Learn how verified trading records and risk review support the proposed route to professional investor capital. Selection and funding are not guaranteed.",
       "keywords": "Green Turtle Trades, trader verification, independent traders, professional clients",
-      "intro": "A credible route to professional investor capital starts with a trading record that can be checked. Green Turtle Trades is developing a service for independent traders and professional clients; an application is not a promise of funding.",
+      "intro": "Independent traders seeking professional investor capital need a record that another party can examine, not just a headline return. This guide explains how to prepare for GTT’s trader application and what remains between an application, a review and a possible allocation. The proposed investment platform is in development; applying does not promise funding.",
       "sections": [
         {
           "title": "A record before an allocation",
-          "body": "Traders keep trading from their own broker accounts and submit a CV, broker statements and trade history. We review the strategy, results and risk before any copying arrangement is considered."
+          "body": "Prepare the CV, broker statements and full trade history requested on the Traders page, together with a clear explanation of the strategy. Make the account period and currency clear, and identify deposits, withdrawals, open positions and gaps in the history. Distinguish live trading from demo or competition activity. A complete losing period is more useful for assessment than a selectively presented winning month; historic results are not a forecast.",
+          "links": [
+            {
+              "label": "Read the current trader application requirements",
+              "href": "/traders"
+            },
+            {
+              "label": "Check the trading-record evidence guide",
+              "href": "/trader-verification-guide"
+            }
+          ]
         },
         {
           "title": "Review before client money is linked",
-          "body": "Verification, strategy review and the regulated host firm's assessment come before an agreed client mandate. The proposed service is for professional clients only and is in development."
+          "body": "The proposed journey involves record verification and strategy review before any required host assessment, agreements and client mandate. A submitted application, a review conversation or a supported performance record is not an allocation decision. The investor’s assessment, strategy availability and agreed limits also matter. Do not treat an illustration of possible remuneration as a payment promise or a forecast of investor demand.",
+          "links": [
+            {
+              "label": "How trader evaluation differs from an allocation",
+              "href": "/trader-marketplace"
+            },
+            {
+              "label": "Understand the proposed copying process",
+              "href": "/copy-trading-platform"
+            }
+          ]
         },
         {
           "title": "Responsibilities and limits",
-          "body": "Client capital stays with the designated broker, which would host the execution infrastructure. GTT filters trades and calculates investor allocations, with investment management intended to sit with the regulated host. Selection, allocation and future returns are not guaranteed."
+          "body": "Subject to permission and compatibility, approved traders would retain their own source broker accounts. Client capital would stay with the designated broker, separate from the source account and GTT’s operating funds. GTT would filter instructions and calculate allocations; investment management is intended to sit with the regulated host. Proposed fee-share terms are explained on the Traders page and remain subject to agreement. Selection, a contract, allocation size and future earnings are not guaranteed.",
+          "links": [
+            {
+              "label": "Review proposed trader remuneration",
+              "href": "/traders"
+            },
+            {
+              "label": "Read about the investor-side structure",
+              "href": "/alternative-investment-platform"
+            }
+          ]
         }
       ],
       "faqs": [
@@ -444,23 +538,53 @@
       "eyebrow": "Trader review",
       "description": "Explore trader evaluation using verified performance records and risk metrics. Green Turtle Trades professional client investment service is in development.",
       "keywords": "Green Turtle Trades, trader verification, independent traders, professional clients",
-      "intro": "Trader evaluation should begin with evidence, not a public popularity ranking. Green Turtle Trades is developing verification, trade filtering and allocation technology connecting independent strategies with professional investors, with execution at the designated broker.",
+      "intro": "How should a trading strategy be assessed before a professional investor considers an allocation? This guide sets out the evidence and questions behind GTT’s proposed trader evaluation process. It is not a directory of approved managers or an open retail marketplace; the investment platform remains in development.",
       "sections": [
         {
           "title": "Verified records for review",
-          "body": "Broker statements, trade history and strategy review provide the starting point. The review considers sample size, drawdown, exposure and consistency alongside returns."
+          "body": "Begin with broker statements, a full trade export and an explanation of how the strategy trades. Check that the records cover the same account and dates, identify missing periods, and reconcile deposits and withdrawals before interpreting changes in balance. Assess the number of trades, length of the record and reliance on a few unusually profitable trades. A headline return cannot answer those questions on its own.",
+          "links": [
+            {
+              "label": "Prepare evidence for a record review",
+              "href": "/trader-verification-guide"
+            },
+            {
+              "label": "Read the metric and data-source methodology",
+              "href": "/methodology"
+            }
+          ]
         },
         {
           "title": "Competition rankings have a separate purpose",
-          "body": "The university leaderboard shows a virtual-capital competition. It does not list approved investment strategies or establish a live trader's suitability for client capital."
+          "body": "The university leaderboard measures a virtual-capital competition. Its scoring, execution environment and purpose differ from a review of a live broker account. A competition position does not establish that a strategy is suitable for copying, that its results can be repeated with client capital, or that the trader has been selected for an investment mandate."
         },
         {
           "title": "Analytics supports the assessment",
-          "body": "Turtle Analytics and journals help explain trading history and risk. A metric, profile or screenshot alone is not approval for copying into professional client accounts."
+          "body": "Compare returns with drawdown, exposure, leverage where recorded, holding periods and changes in position size. Ask what happens when several positions depend on the same market move, and whether transaction costs and open losses are included. These are assessment questions, not a claim that every control is already implemented. Historical analytics supports the review; it does not independently prove the origin of a record or approve a strategy.",
+          "links": [
+            {
+              "label": "Review drawdown and exposure",
+              "href": "/trading-risk-management"
+            },
+            {
+              "label": "What a verified record establishes",
+              "href": "/verified-traders"
+            }
+          ]
         },
         {
           "title": "Allocation under a mandate",
-          "body": "The proposed service uses execution at the designated broker, with GTT providing trade filters and allocation technology. Investment management is intended to sit with the regulated host. The service is for professional clients only and remains in development."
+          "body": "Separate three decisions: whether the record is supported by evidence, whether the strategy passes further review, and whether an investment manager agrees an allocation under a client mandate. The proposed service is for professional clients only. GTT would provide verification, trade filters and allocation technology, the designated broker would hold capital and execute approved instructions, and investment management is intended to sit with the regulated host. Selection, capacity and future returns are not guaranteed.",
+          "links": [
+            {
+              "label": "Explore the proposed professional investor service",
+              "href": "/professional-investors"
+            },
+            {
+              "label": "Understand the allocation and broker arrangement",
+              "href": "/alternative-investment-platform"
+            }
+          ]
         }
       ],
       "faqs": [
@@ -665,27 +789,59 @@
     },
     {
       "view": "seo-prop-firm-alternative",
-      "title": "Beyond Trading Challenges",
+      "title": "Comparing Trading Challenges with Record-Based Review",
       "eyebrow": "Trader applications",
       "description": "Explore an approach based on verified trader records, risk review and professional investor capital. Applications do not guarantee selection or funding.",
       "keywords": "Green Turtle Trades, trader verification, independent traders, professional clients",
-      "intro": "For traders comparing routes beyond short challenges, Green Turtle Trades is developing an approach based on verifiable records and strategy review for professional client accounts. Applying does not guarantee capital.",
+      "intro": "If you are comparing a trading challenge with a route based on an existing broker record, start with the actual agreement: whose capital is involved, what is assessed, what can end the arrangement and how remuneration is calculated. GTT’s proposed professional-client model is a different process, not an offer of a guaranteed funded account. The investment platform remains in development.",
       "sections": [
         {
           "title": "A different review process",
-          "body": "The proposed process considers broker statements, trade history, an explainable strategy and risk control. A one-off result does not establish whether a trader is suitable."
+          "body": "Challenge providers set their own evaluation rules; account structures, fees and payout conditions vary. Check each provider’s terms instead of assuming that every challenge works in the same way. GTT’s proposed review starts with broker statements, full history, an explainable strategy and risk evidence. It should be assessed on those requirements, rather than on a promise that passing a short test unlocks a particular amount of capital.",
+          "links": [
+            {
+              "label": "Read GTT’s current trader requirements",
+              "href": "/traders"
+            },
+            {
+              "label": "Prepare records for review",
+              "href": "/trader-verification-guide"
+            }
+          ]
         },
         {
           "title": "Historical performance in context",
-          "body": "Returns are reviewed with drawdown, exposure, sample size and consistency. Strong historical metrics do not guarantee future performance."
+          "body": "Ask how each arrangement treats loss limits, drawdown, open positions, changes in position size and breaks in trading history. Compare like-for-like periods and distinguish live records from simulations. A short profitable sample may not show how a strategy behaves through changing market conditions. Strong historic metrics do not guarantee selection or future returns.",
+          "links": [
+            {
+              "label": "Review trading risk and drawdown",
+              "href": "/trading-risk-management"
+            }
+          ]
         },
         {
           "title": "Professional client accounts",
-          "body": "The proposed service uses execution at the designated broker, with GTT filtering instructions and calculating allocations. Investment management is intended to sit with the regulated host. The service is for professional clients only."
+          "body": "Under GTT’s proposed model, the trader would retain an approved source account, while client funding and execution would sit with the designated broker. GTT would filter trade instructions and calculate allocations. Investment management is intended to sit with the regulated host. Before comparing this with another provider, establish the account permissions, responsibilities and agreement; do not assume that a client allocation is money the trader can withdraw.",
+          "links": [
+            {
+              "label": "Understand source accounts and copied execution",
+              "href": "/copy-trading-platform"
+            }
+          ]
         },
         {
           "title": "An application, not a funding promise",
-          "body": "Traders keep their own broker accounts and may apply with evidence of their record. Further assessment and agreements come before any copying arrangement. The investment service remains in development."
+          "body": "Compare remuneration using the full conditions: what gains are eligible, what fee share is proposed, what hurdle and loss-recovery rules apply, and when an amount would actually become payable. Use the current Traders page for GTT’s proposed terms rather than a generic industry fee assumption. An application or completed review does not guarantee a contract, investor capital or earnings; final terms would be set out in the relevant agreements.",
+          "links": [
+            {
+              "label": "Read proposed remuneration and eligibility conditions",
+              "href": "/traders"
+            },
+            {
+              "label": "Understand the route to professional investor capital",
+              "href": "/investor-capital-for-traders"
+            }
+          ]
         }
       ],
       "faqs": [
@@ -791,7 +947,7 @@
       "eyebrow": "Risk Management",
       "description": "Trading risk management tools and analytics for reviewing risk per trade, drawdown, exposure, stop-loss behaviour, leverage, expectancy, and trader consistency.",
       "keywords": "trading risk management, risk management trading, trading risk analytics, risk per trade, trading drawdown, stop loss analytics, trading exposure, risk reward ratio",
-      "intro": "Risk management is central to serious trading. Green Turtle Trades helps traders review risk per trade, drawdown behaviour, open exposure, stop-loss discipline, leverage where available, expectancy, and performance consistency.",
+      "intro": "A trading-risk review asks how much could be lost, where exposures overlap and whether the recorded results include open positions. This guide explains the measures and their limits using hypothetical arithmetic. It does not prescribe a position size or establish that a strategy is suitable for an investor. GTT’s virtual competition score is separate from assessment for the proposed professional-client service.",
       "sections": [
         {
           "title": "Risk is part of every trade",
@@ -799,11 +955,27 @@
         },
         {
           "title": "Risk per trade",
-          "body": "Risk per trade shows how much of the account is exposed if a trade fails. Where a stop loss is available, risk can be estimated from the distance between entry and stop multiplied by size. Where stop data is missing, Green Turtle competition risk logic uses conservative fallback signals such as notional exposure and leverage."
+          "body": "Express an estimated cash loss relative to account equity and state the assumptions. A hypothetical £100 planned loss on £10,000 equity is 1% of that equity; this is arithmetic, not a recommended risk limit. Position size, instrument terms, currency conversion and costs affect the estimate. Stop orders do not guarantee the planned loss because gaps and execution prices can differ. If a field is missing, label the uncertainty rather than presenting an estimate as a verified maximum loss.",
+          "links": [
+            {
+              "label": "Read the calculation and data limitations",
+              "href": "/methodology"
+            },
+            {
+              "label": "Investor.gov: how standard stop orders work (US stock-market guidance)",
+              "href": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+            }
+          ]
         },
         {
           "title": "Drawdown and largest loss",
-          "body": "Drawdown shows how far performance falls from a previous equity high. Largest loss shows how much damage one trade created. Together, they help traders understand whether returns are being earned with acceptable downside or with hidden blow-up risk."
+          "body": "Drawdown measures a fall from an equity peak. With no deposits or withdrawals, a fall from £10,000 to £8,000 is a 20% drawdown; returning from £8,000 to £10,000 requires a 25% gain. These are hypothetical figures, not a GTT performance record. Check whether a chart uses equity or closed-trade balance and how often it is sampled: a daily or balance-only series can miss deeper intraday or open-position losses.",
+          "links": [
+            {
+              "label": "Understand drawdown and recovery arithmetic",
+              "href": "/trading-drawdown"
+            }
+          ]
         },
         {
           "title": "Stop-loss behaviour and risk/reward",
@@ -811,11 +983,23 @@
         },
         {
           "title": "Open exposure and leverage",
-          "body": "Risk does not only exist in closed trades. Open exposure, correlated positions, leverage where available, and concentrated symbols can all increase account vulnerability. Turtle Analytics helps traders review exposure alongside realised performance."
+          "body": "Review open positions together rather than treating each trade as independent. Several positions can depend on the same currency, market or direction, so individually small positions may create concentrated exposure. Leverage magnifies sensitivity to price changes, but a leverage figure alone does not describe the loss path. Record position sizes, relevant instruments, open P/L and missing information alongside the period being assessed.",
+          "links": [
+            {
+              "label": "Connect exposure review with trading analytics",
+              "href": "/trading-analytics"
+            }
+          ]
         },
         {
           "title": "Competition risk score inputs",
-          "body": "The competition risk score blends average risk per trade, missing stop-loss rate, average leverage, largest loss percentage, and open exposure percentage. Lower risk scores receive better risk labels, while limited samples may be marked provisional or unrated."
+          "body": "The virtual competition’s score uses its own recorded inputs, including risk per trade, stop coverage, leverage, largest loss and exposure. It is a ranking mechanism for that product, not an approved investment limit or a professional-client suitability assessment. Refer to the methodology for its definitions and treatment of incomplete samples.",
+          "links": [
+            {
+              "label": "Read the separate competition methodology",
+              "href": "/methodology"
+            }
+          ]
         },
         {
           "title": "Use analytics to spot weak risk habits",
@@ -823,7 +1007,17 @@
         },
         {
           "title": "Risk-adjusted trader evaluation",
-          "body": "Green Turtle Trades treats risk as part of performance quality. Verified summaries, trader comparisons, and competition scoring should consider return alongside drawdown, sample size, exposure, and risk consistency rather than rewarding raw P/L alone."
+          "body": "Use the record to ask whether risk remained consistent, whether returns relied on a single event and how losses changed when market conditions changed. Separate observed historical measures from proposed future controls. GTT’s proposed professional-client process includes further record and strategy review and the intended host assessment; a competition score or attractive risk label is not an allocation decision.",
+          "links": [
+            {
+              "label": "Review trader evaluation before an allocation",
+              "href": "/trader-marketplace"
+            },
+            {
+              "label": "Check the verification evidence required",
+              "href": "/trader-verification-guide"
+            }
+          ]
         },
         {
           "title": "Public rankings reward controlled risk",
@@ -1164,81 +1358,211 @@
     },
     {
       "view": "seo-trader-verification-guide",
-      "title": "Trader Verification Guide",
-      "eyebrow": "Trader Verification",
-      "description": "Trader verification guide explaining verified trading records, data sources, screenshots, public summaries, private raw data, risk metrics, and Green Turtle Trades methodology.",
-      "keywords": "trader verification guide, verify trader performance, verified trading records, trader performance verification, verified traders, Green Turtle Trades methodology",
-      "intro": "Trader verification should make performance harder to misunderstand. A strong verification workflow explains where the data came from, which metrics were calculated, what is public, what stays private, and what the limits of the record are.",
+      "title": "Trading strategy due diligence: records, risk and verification",
+      "eyebrow": "For professional investors and independent traders",
+      "description": "A professional investor’s guide to trading strategy due diligence: track records, drawdown, execution, operational controls and the limits of verification.",
+      "keywords": "trading strategy due diligence, trader verification, professional investors, track record review",
+      "intro": "Before selecting an independent trading strategy, an investor needs more than a return chart. This guide explains how to examine the evidence behind a record, the risks involved in copying it and the operational questions that remain before an allocation. It describes GTT’s proposed review framework and the limits of verification; it does not report a completed review of any named trader or manager.",
       "sections": [
         {
-          "title": "Why trader verification matters",
-          "body": "Trading performance is easy to exaggerate when it is shown through screenshots, edited spreadsheets, or isolated wins. Verification creates a more structured record so traders, evaluators, and investors can review performance with clearer evidence."
-        },
-        {
-          "title": "Screenshots are not enough",
-          "body": "Screenshots can be cropped, selective, or missing context. A useful verification process should rely on platform-recorded activity, connected account data, imported history, or in-house execution records where possible."
-        },
-        {
-          "title": "What verified can mean",
-          "body": "Verified does not mean risk-free. It means a trading record is supported by a stated data source. That source might be platform-recorded competition executions, connected broker history, MetaTrader history, uploaded records, or journal data depending on the product area."
-        },
-        {
-          "title": "Data source labels",
-          "body": "Public pages should label whether data is live platform data, imported broker history, MetaTrader-connected history, journal records, or competition execution data. Clear labels reduce confusion and help users understand the strength of the evidence."
-        },
-        {
-          "title": "Private raw data vs public summaries",
-          "body": "Raw trades, account details, and private journal notes should not automatically be public. Public profiles can show controlled summaries such as return, win rate, profit factor, expectancy, drawdown, risk labels, and trade count while keeping sensitive records private."
-        },
-        {
-          "title": "Metrics that matter",
-          "body": "Useful verification metrics include realised return, unrealised return, total return, win rate, expectancy, profit factor, drawdown, risk per trade, average hold time, sample size, exposure, and consistency."
-        },
-        {
-          "title": "Handling duplicate or weak data",
-          "body": "Verification should be strict about duplicate trades, missing identifiers, stale marks, incomplete exits, and mismatched account totals. The same account should use one central calculation source so public pages, app screens, and admin screens do not drift apart."
-        },
-        {
-          "title": "How Green Turtle Trades approaches verification",
-          "body": "Green Turtle Trades separates raw records from public summaries, uses central metric logic where possible, and explains calculation rules in the trader verification methodology. For the proposed professional client service, broker statements and full live trade records are reviewed alongside strategy and risk. Analytics imports and virtual competition results remain distinct from approval for investor allocations.",
+          "title": "What can be discussed today and what remains proposed",
+          "body": "GTT is accepting trader applications and prospective UK professional-client discussions. The published trader process asks for a CV, broker statements and trade history. The investment platform is in development and is not yet available. The broader assessment, allocation and monitoring framework below sets out questions and intended responsibilities; it is not evidence that every control is implemented or that a strategy has passed. For a particular review, the actual checks completed, unresolved exceptions, reviewer and date would need to be recorded separately. GTT is reviewing independent traders; that wording does not mean an external auditor has certified the results.",
           "links": [
-            { "label": "Read the trader verification methodology", "href": "/methodology" },
-            { "label": "How verification supports the proposed investor service", "href": "/professional-investors" },
-            { "label": "Prepare a trader application", "href": "/traders" }
+            {
+              "label": "Current service status and investor discussions",
+              "href": "/professional-investors"
+            },
+            {
+              "label": "Trader requirements and application process",
+              "href": "/traders"
+            }
           ]
         },
         {
-          "title": "Limits of verification",
-          "body": "Verification does not guarantee future performance, remove trading risk, or mean a trader is suitable for every investor. Public analytics and rankings are informational and should not be treated as financial advice."
+          "title": "Establish the source and completeness of the record",
+          "body": "Identify the account, broker, account currency and complete reporting period. Reconcile statements with trade exports and equity history, including deposits, withdrawals, transfers, open positions and costs. Explain missing dates or fields instead of treating missing information as zero. A balance increase after a deposit is not itself a trading profit. Keep the raw records and the calculation method so that a summary can be traced back to its inputs. A screenshot or a selectively chosen profitable month cannot establish the full history.",
+          "checklist": [
+            "What is the original source, and which parts of it can be checked?",
+            "Do the statements, trade exports and equity history cover the same account and dates?",
+            "Are cash flows, costs, open positions and missing periods identified?"
+          ],
+          "links": [
+            {
+              "label": "Data-source labels and calculation methodology",
+              "href": "/methodology"
+            }
+          ]
+        },
+        {
+          "title": "Separate live, simulated and imported evidence",
+          "body": "State whether a result comes from live capital, a demo account, a backtest, uploaded history or the virtual university competition. Those are different evidence categories, not interchangeable levels of investment approval. A connected account can strengthen provenance, but still requires checks of the account period and scope. An uploaded file can support analysis without independently establishing that its contents match a broker record. A simulation needs its assumptions stated and cannot demonstrate actual execution. Competition scoring serves an educational product, not selection for client money.",
+          "links": [
+            {
+              "label": "What a verification label can and cannot establish",
+              "href": "/verified-traders"
+            }
+          ]
+        },
+        {
+          "title": "Read returns with drawdown and sample size",
+          "body": "Ask how returns were calculated, whether cash flows were adjusted for, and whether reported figures are before or after trading costs and fees. Examine the equity path rather than only the final balance. Drawdown, the largest loss, holding periods, recovery time and the number of trades provide context. A short record may not include a difficult market environment, while a single exceptional trade can dominate the average. Specify whether drawdown uses full equity or closed-trade balance and how often observations were taken. A favourable historical measure does not forecast future returns.",
+          "links": [
+            {
+              "label": "Drawdown and recovery arithmetic",
+              "href": "/trading-drawdown"
+            },
+            {
+              "label": "Interpreting expectancy and other analytics",
+              "href": "/trading-analytics"
+            }
+          ]
+        },
+        {
+          "title": "Look for risk consistency and overlapping exposures",
+          "body": "Review changes in position size, leverage where available, instruments traded and losses after losing periods. Distinguish a repeatable approach from returns supported by progressively increasing exposure. Several traders can depend on the same currency, instrument or market direction, so adding more names does not establish diversification. If comparing strategies, align the observation periods and examine both returns and underlying exposures. Historical correlations can change, especially in stressed conditions. Any future limits and responses to breaches need an agreed owner and a documented process.",
+          "links": [
+            {
+              "label": "Trading-risk review and its limitations",
+              "href": "/trading-risk-management"
+            }
+          ]
+        },
+        {
+          "title": "Test how execution and costs could change the result",
+          "body": "A source account and an investor allocation need not produce the same outcome. Order timing, spreads, commissions, financing, currency conversion, minimum sizes, rejected orders, partial fills and filtering can all create differences. Understand which instruments and order types the broker supports and how mismatches would be recorded. Distinguish observed live execution from an illustrative calculation. The proposed GTT process captures source activity, applies agreed filters and calculates allocations before instructions reach the designated broker; it is not a guarantee of identical prices or losses being capped at a planned level.",
+          "links": [
+            {
+              "label": "Proposed source-account and broker execution process",
+              "href": "/copy-trading-platform"
+            }
+          ]
+        },
+        {
+          "title": "Ask the operational questions before an allocation",
+          "body": "Identify the legal parties, account arrangement and permissions, not just the strategy name. Establish who holds client capital, who makes investment decisions, who can change settings and who investigates an execution or reporting exception. Ask how access is authorised, withdrawn and logged; how records are reconciled; and what happens if a connection, broker or key person is unavailable. These are diligence questions, not a claim that GTT has completed an independent operational audit. Evidence of a working control and the limits of its coverage matter more than a general statement that a system is monitored.",
+          "checklist": [
+            "Who holds capital and what authority does each party receive?",
+            "Who owns reconciliation, access changes, exceptions and complaints?",
+            "What evidence supports continuity and recovery arrangements, and what remains untested?"
+          ]
+        },
+        {
+          "title": "Agree capacity, allocation and exit terms in the mandate",
+          "body": "A strategy that worked at one size may behave differently at another. Consider liquidity, order size, concentration and the effect of copied demand on execution. The proposed mandate would set the agreed strategies, allocations and risk constraints, with investment decisions intended to sit with the regulated host. An investor can discuss preferences without that amount or strategy being guaranteed available. Account ownership, broker infrastructure, withdrawal permissions, notice and treatment of open positions must be explained in the actual documents. GTT’s proposed broker allocation arrangement should not be assumed to be a separately managed account for each investor.",
+          "links": [
+            {
+              "label": "Allocation mechanics and intended responsibilities",
+              "href": "/alternative-investment-platform"
+            },
+            {
+              "label": "Current proposed investor fees and conditions",
+              "href": "/professional-investors"
+            }
+          ]
+        },
+        {
+          "title": "Define what ongoing monitoring would need to cover",
+          "body": "An initial record review is not ongoing approval. The intended monitoring should compare the agreed mandate with actual allocations, broker executions, exposures and costs, and record material changes in the strategy or its operator. Define reporting frequency, data availability, who reviews exceptions and when an issue would be escalated. A change in trading behaviour or data quality may require renewed review. GTT’s reporting and control responsibilities remain part of the proposed service and must be documented with the host and broker before activation; the website is not evidence of a live monitoring service or a promised response time."
+        },
+        {
+          "title": "An illustrative assessment outcome: ask for evidence before deciding",
+          "body": "Suppose a hypothetical applicant supplies a positive return chart and a trade export, but statements are missing for part of the period and costs are not clearly identified. The useful next step is to request the missing evidence and reconcile the record, not to label the strategy approved. Even if the figures later reconcile, strategy, execution and operational questions remain. A further review could find overlapping exposures with another proposed allocation. This example explains a decision process; it is not a GTT client case study, an actual approval or a claim that a particular investment is suitable."
+        },
+        {
+          "title": "Questions to bring to a professional investor discussion",
+          "body": "Use these prompts to structure a conversation and identify missing information. They are GTT’s original educational checklist, not an AIMA questionnaire, a completed due-diligence report or a substitute for the investment manager’s assessment.",
+          "checklist": [
+            "Which exact live record and period support the summary?",
+            "Which checks are completed, who completed them and what remains unresolved?",
+            "Are cash flows, costs, open positions and fee assumptions consistent?",
+            "What do drawdown, concentration and the length of the sample reveal?",
+            "Could the proposed allocations share the same underlying risks?",
+            "How could copying, capacity and broker execution change the result?",
+            "Who holds capital and who makes investment decisions under the mandate?",
+            "How would monitoring, exceptions and escalation work after activation?",
+            "What are the actual notice, withdrawal and open-position terms?",
+            "What further evidence or agreements are required before any allocation?"
+          ],
+          "links": [
+            {
+              "label": "Discuss the proposed professional-client service",
+              "href": "/professional-investors/enquire"
+            }
+          ]
+        },
+        {
+          "title": "Preparing records as an independent trader",
+          "body": "Traders can use the same questions to assemble a coherent application: the requested CV, full trade history, statements, balance and equity history, and an explanation of the strategy and its risks. Keep live, demo and competition samples separate. Explain missing periods or changes rather than curating only favourable results. The Traders page sets out the current requirements and proposed remuneration. Providing a record, completing a discussion or passing one stage does not guarantee selection, a contract or investor capital.",
+          "links": [
+            {
+              "label": "Prepare a trader application",
+              "href": "/traders"
+            },
+            {
+              "label": "How evidence supports a possible allocation",
+              "href": "/investor-capital-for-traders"
+            }
+          ]
+        },
+        {
+          "title": "Sources, responsibility and limits",
+          "body": "This guide is published by Green Turtle Trades to explain its proposed approach and useful assessment questions. AIMA’s public due-diligence resources provide wider industry context; its licensed questionnaires are not reproduced here, and GTT does not claim AIMA certification or endorsement. Professional-client categorisation belongs to the relevant regulated firm; the linked eligibility guide provides FCA Handbook references. No particular strategy is endorsed by this article. Verification cannot eliminate trading, execution, counterparty or operational risk and cannot establish future returns.",
+          "links": [
+            {
+              "label": "AIMA: public due-diligence questionnaire information",
+              "href": "https://www.aima.org/sound-practices/due-diligence-questionnaires.html"
+            },
+            {
+              "label": "Professional-client eligibility and FCA references",
+              "href": "/professional-clients"
+            },
+            {
+              "label": "About Green Turtle Trades",
+              "href": "/about"
+            }
+          ]
         }
       ],
       "faqs": [
         {
-          "question": "What is trader verification?",
-          "answer": "Trader verification is the process of supporting a trading record with clear data sources, calculation rules, and controlled performance summaries."
+          "question": "What is trading strategy due diligence?",
+          "answer": "It is a structured examination of the performance evidence, strategy risks, execution, operational arrangements and proposed mandate before an allocation decision. Record verification is one part of that work, not a guarantee of suitability or returns."
         },
         {
-          "question": "Why are screenshots not enough to verify a trader?",
-          "answer": "Screenshots can be selective or missing context. Verification is stronger when it uses platform-recorded activity, connected account data, or imported account history."
+          "question": "Is a verified record the same as an approved investment strategy?",
+          "answer": "No. A verification label should state the source and period checked. Further strategy, execution, operational and client assessment may still be needed. A supported record alone is not approval for client money."
         },
         {
-          "question": "Does verified mean a trader is safe?",
-          "answer": "No. Verified means the record is supported by stated data. It does not mean the trader is risk-free or guaranteed to perform in the future."
+          "question": "Which GTT checks are completed and which are proposed?",
+          "answer": "GTT currently accepts trader applications and prospective professional-client discussions. This guide describes the intended framework; it does not certify that a named strategy has passed every check. Completed work and open exceptions must be documented for the actual review. The investment platform remains in development."
         },
         {
-          "question": "Do verified traders need to publish raw trades?",
-          "answer": "Not necessarily. Public profiles can show controlled summary metrics while raw trades, account details, and private journal notes remain private."
+          "question": "Can demo or competition results replace a live track record?",
+          "answer": "No. Demo, backtest and virtual competition results must be identified separately. They can inform a discussion but do not demonstrate live broker execution or approval for investor allocations."
         },
         {
-          "question": "Which metrics matter for trader verification?",
-          "answer": "Important metrics include realised and unrealised return, win rate, expectancy, profit factor, drawdown, risk per trade, average hold time, trade count, sample size, exposure, and consistency."
+          "question": "Does GTT provide separately managed accounts for each investor?",
+          "answer": "That should not be inferred. The proposed model uses allocation technology and execution at the designated broker. Account ownership, broker infrastructure, permissions and withdrawals would be explained in the actual agreements before any commitment."
         },
         {
-          "question": "Where can I read the Green Turtle Trades methodology?",
-          "answer": "The public methodology is available at https://greenturtletraders.co.uk/methodology."
+          "question": "Does GTT make the final investment allocation decision?",
+          "answer": "Investment management and client assessment are intended to sit with the regulated host. GTT would provide verification, trade filtering, allocation calculations and reporting technology. Final responsibilities and limits must be documented before activation."
+        },
+        {
+          "question": "Do traders need to publish raw statements or trades?",
+          "answer": "No. Application evidence can be reviewed privately. Public summaries should state their source, scope and limitations without automatically exposing account details, raw trades or private journal notes."
+        },
+        {
+          "question": "How can I prepare for a review or investor discussion?",
+          "answer": "Traders should follow the current application requirements and assemble complete, clearly labelled records. Prospective UK professional clients can use the checklist in this guide to identify evidence, risk, account and monitoring questions before discussing the proposed service."
         }
       ],
-      "route": "/trader-verification-guide"
+      "route": "/trader-verification-guide",
+      "updatedAt": "2026-11-16",
+      "preparedBy": {
+        "name": "Green Turtle Trades",
+        "href": "/about"
+      }
     },
     {
       "view": "seo-mt4-mt5-trading-journal",
@@ -1602,12 +1926,12 @@
           "body": "The proposed review compares broker statements with full trade exports and considers deposits, withdrawals, returns, drawdowns, exposure, position sizing and the trader’s explanation. Live results are distinguished from demo and competition records. Verification supports an assessment of historical evidence; it does not establish future performance, an audit opinion or suitability for every client.",
           "links": [
             {
-              "label": "Review the verification methodology",
-              "href": "/methodology"
+              "label": "Trading strategy due diligence and verification guide",
+              "href": "/trader-verification-guide"
             },
             {
-              "label": "What a verifiable trading record includes",
-              "href": "/trader-verification-guide"
+              "label": "Technical metric and data-source methodology",
+              "href": "/methodology"
             }
           ]
         },

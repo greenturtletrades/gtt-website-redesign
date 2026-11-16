@@ -1,10 +1,12 @@
 const seo = require('../seo.config.json');
+const content = require('../seo-content.json');
 const escape = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function applyHead(html, route, originalGraph = []) {
   const metadata = seo.routes[route];
   if (!metadata) throw new Error(`Missing SEO metadata for ${route}`);
   const canonical = seo.siteUrl + route;
+  const page = content.pages.find(page => page.route === route);
   const graph = [seo.organization, seo.website, ...originalGraph.filter(node =>
     !['Organization', 'WebSite', 'WebPage', 'AboutPage', 'CollectionPage'].includes(node['@type']) &&
     (node['@type'] !== 'WebApplication' || route === '/university-competition') &&
@@ -12,6 +14,7 @@ function applyHead(html, route, originalGraph = []) {
     (node['@type'] !== 'FAQPage' || !seo.omitLegacyFaqSchemaRoutes.includes(route)))];
   graph.push({ '@type': route === '/about' ? 'AboutPage' : 'WebPage', '@id': canonical + '#webpage',
     url: canonical, name: metadata.title, description: metadata.description,
+    ...(page?.updatedAt ? { dateModified: page.updatedAt } : {}),
     ...(metadata.audience ? { audience: { '@type': 'Audience', audienceType: metadata.audience } } : {}),
     isPartOf: { '@id': seo.website['@id'] }, publisher: { '@id': seo.organization['@id'] } });
   // Work only inside <head>; page text and layout are deliberately preserved.

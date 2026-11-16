@@ -19,10 +19,12 @@ function buildFallback(route) {
   const links = Object.entries(seo.companyProfile.officialPages)
     .filter(([, target]) => seo.routes[target])
     .map(([label, target]) => `<li><a href="${escape(target)}">${escape(label)}</a></li>`).join("\n");
-  return `<main class="seo-fallback"><section><h1>${escape(title)}</h1>${paragraphs.map(text => `<p>${escape(text)}</p>`).join("\n")}</section>
+  const byline = page?.preparedBy ? `<p>Publisher: <a href="${escape(page.preparedBy.href)}">${escape(page.preparedBy.name)}</a>${page.updatedAt ? ` · Updated <time datetime="${escape(page.updatedAt)}">${escape(new Date(page.updatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }))}</time>` : ""}</p>` : "";
+  return `<main class="seo-fallback"><section><h1>${escape(title)}</h1>${paragraphs.map(text => `<p>${escape(text)}</p>`).join("\n")}${byline}</section>
 ${sections.map(section => `<section><h2>${escape(section.title)}</h2><p>${escape(section.body)}</p>
+${section.checklist ? `<ul>${section.checklist.map(item => `<li>${escape(item)}</li>`).join("")}</ul>` : ""}
 ${section.flow ? `<ol>${section.flow.map(step => `<li><h3>${escape(step.title)}</h3><p>${escape(step.body)}</p></li>`).join("")}</ol>` : ""}
-${(section.responsibilities || []).map(role => `<article><h3>${escape(role.title)}</h3><p>${escape(role.body)}</p></article>`).join("")}
+${(section.responsibilities || []).map(role => `<article><h3>${escape(role.title)}</h3><p>${escape(role.body)}</p>${role.note ? `<p>${escape(role.note)}</p>` : ""}</article>`).join("")}
 ${section.comparison ? `<table><caption>How the proposed GTT model compares</caption><thead><tr><th scope="col">Feature</th><th scope="col">Retail copy trading*</th><th scope="col">Proposed GTT model</th></tr></thead><tbody>${section.comparison.map(row => `<tr><th scope="row">${escape(row.topic)}</th><td>${escape(row.retail)}</td><td>${escape(row.gtt)}</td></tr>`).join("")}</tbody></table><p>*An illustrative comparison. Retail platforms vary in eligibility, discretion, account structure and risk controls; check each provider’s actual terms.</p>` : ""}
 ${(section.links || []).map(link => `<p><a href="${escape(link.href)}">${escape(link.label)}</a>${link.description ? ` — ${escape(link.description)}` : ""}</p>`).join("")}</section>`).join("\n")}
 ${faqs.map(faq => `<section><h2>${escape(faq.question)}</h2><p>${escape(faq.answer)}</p></section>`).join("\n")}

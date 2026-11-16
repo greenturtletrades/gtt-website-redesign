@@ -1,6 +1,9 @@
 import { ArrowLeft, Mail, MessageSquare, Phone, Clock, BadgeCheck, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { submitContact } from "../../api/contact";
+import copy from "../../../page-copy.json";
+
+const contactCopy = copy["/contact"];
 
 interface ContactPageProps {
   onBack: () => void;
@@ -56,8 +59,8 @@ export function ContactPage({ onBack }: ContactPageProps) {
               <MessageSquare className="w-6 h-6 text-teal-600" />
             </div>
             <div>
-              <h1 className="text-slate-900 text-2xl sm:text-3xl">Contact Us</h1>
-              <p className="text-slate-600 text-sm">We're here to help</p>
+              <h1 className="text-slate-900 text-2xl sm:text-3xl">{contactCopy.title}</h1>
+              <p className="text-slate-600 text-sm">{contactCopy.paragraphs[0]}</p>
             </div>
           </div>
         </div>
@@ -113,14 +116,16 @@ export function ContactPage({ onBack }: ContactPageProps) {
               </div>
             </div>
 
-            {/* Quick Links */}
+            <div className="space-y-3 text-sm text-slate-600">
+              {contactCopy.paragraphs.slice(1).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+
+            {/* Enquiry routes */}
             <div className="bg-teal-50 border border-teal-200 rounded-xl p-6">
-              <h3 className="text-teal-900 mb-3 text-sm">Need Help?</h3>
+              <h3 className="text-teal-900 mb-3 text-sm">{contactCopy.sections[0].title}</h3>
               <div className="space-y-2 text-xs text-teal-800">
-                <p>Check our FAQ section</p>
-                <p>View setup guides</p>
-                <p>Browse documentation</p>
-                <p>Average response time: &lt;24 hours</p>
+                <p>{contactCopy.sections[0].body}</p>
+                {contactCopy.sections[0].links.map(link => <a key={link.href} href={link.href} className="block underline">{link.label}</a>)}
               </div>
             </div>
           </div>
@@ -130,7 +135,7 @@ export function ContactPage({ onBack }: ContactPageProps) {
             <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8">
               <h2 className="text-slate-900 mb-2 text-xl">Send us a Message</h2>
               <p className="text-slate-600 text-sm mb-6">
-                Have a question about Turtle Analytics, subscriptions, or technical support? Fill out the form below and we'll get back to you soon.
+                Use this form for general company questions, Turtle Analytics, subscriptions or technical support. For a trader application or prospective professional investor discussion, follow the relevant audience link first.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-5">

@@ -1,10 +1,11 @@
-import { useState } from "react";
-import { AlertTriangle, ArrowRight, Building2, Cpu, Landmark } from "lucide-react";
+import { useState, type CSSProperties } from "react";
+import { Activity, AlertTriangle, ArrowRight, BarChart3, Building2, Cpu, Landmark, Layers, ShieldCheck, SlidersHorizontal, Wallet } from "lucide-react";
 import type { ViewType } from "../../seo/routes";
 import { NavigationLink } from "../../seo/NavigationLink";
 import seo from "../../../seo.config.json";
 import copy from "../../../page-copy.json";
 import { AudienceResources } from "./AudienceResources";
+import { useCardReveal } from "./useCardReveal";
 import feeTerms from "../../../fee-terms.json";
 import { FeeCalculator } from "./FeeCalculator";
 import { Footer } from "./Footer";
@@ -14,11 +15,14 @@ type Navigate = (view: ViewType) => void;
 
 const journeySteps: Step[] = [
   { title: "Enquiry", description: "Tell us about yourself or your organisation and what you are looking for." },
-  { title: "Assessment", description: "The regulated firm assesses your client categorisation and the suitability of the service." },
-  { title: "Broker onboarding and mandate", description: "You complete onboarding with the designated broker. The agreed mandate sets the strategies, allocations and risk limits." },
-  { title: "Funding and activation", description: "You fund directly with the designated broker. GTT calculates investor allocations and applies trade filters before approved instructions are sent for execution." },
-  { title: "Reporting and changes", description: "You receive regular reports and can change or end your mandate on agreed notice." },
+  { title: "Assessment", description: "Before the proposed service could proceed, the regulated firm would assess your client categorisation and the suitability of the service." },
+  { title: "Broker onboarding and mandate", description: "The proposed onboarding would establish the broker arrangement and agreed mandate, including strategies, allocations and risk limits." },
+  { title: "Funding and activation", description: "After the required assessments and agreements, funding would go directly to the designated broker. GTT would calculate allocations and filter instructions for execution." },
+  { title: "Reporting and changes", description: "The intended reports would show allocations and results. Changes or ending the mandate would follow the agreed notice and open-position terms." },
 ];
+
+const benefitsCopy = copy["/professional-investors"].sections[2];
+const benefitIcons = [Layers, ShieldCheck, Wallet, SlidersHorizontal, Activity, BarChart3];
 
 const parties = [
   {
@@ -53,14 +57,14 @@ const investorFaqs: FaqItem[] = [
   { question: "Who holds my money?", answer: "Clients fund directly with the designated broker; GTT never holds client money. GTT records investor allocations and provides reporting. Account ownership, execution arrangements, permissions and withdrawals are set out in the broker and client agreements before an investor commits." },
   { question: "How are trades executed?", answer: "The trader keeps their approved source account. GTT filters trade instructions and calculates investor allocations, then sends approved instructions to the designated broker for execution. The service guide explains how allocations and broker execution fit together." },
   { question: "Can I choose which traders I follow?", answer: "Your mandate sets which verified strategies your account follows and how much is allocated to each, subject to the minimum per trader. The investment manager confirms the final allocation." },
-  { question: "How are traders selected?", answer: "Traders apply with their CV and live trading records. We verify their history against broker statements, review their strategy and risk control, and the regulated host completes its own assessment before any client money is linked." },
-  { question: "Can I stop or change my allocation?", answer: "Yes. You can change or end your mandate on the notice period set out in your agreement. Open positions are closed or transferred as the agreement describes." },
+  { question: "How are traders selected?", answer: "The proposed process starts with a CV, broker statements and full trading history, followed by record, strategy and risk review and the intended host assessment. A supported record alone does not approve a strategy for investor capital. The due-diligence guide explains the evidence, operational questions and limits of this framework; it does not certify completed checks for a named strategy." },
+  { question: "Can I stop or change my allocation?", answer: "The proposed mandate would set out how changes or ending the arrangement work, including notice and treatment of open positions. Discuss preferences with the investment manager; immediate reallocation, withdrawal or a particular strategy’s availability should not be assumed." },
 ];
 
 export function ProfessionalInvestorsPage({ onNavigate }: { onNavigate?: Navigate }) {
   const [includeVat, setIncludeVat] = useState(false);
-  const enquire = () => onNavigate?.("investor-enquire");
-  const enquireButton = <button type="button" className="home-brand-button gtt-button-investor" onClick={enquire}>Enquire about access<ArrowRight size={18} aria-hidden="true" /></button>;
+  const benefitsRef = useCardReveal();
+  const enquireButton = <NavigationLink view="investor-enquire" className="home-brand-button gtt-button-investor" onClick={() => onNavigate?.("investor-enquire")}>Discuss the proposed service<ArrowRight size={18} aria-hidden="true" /></NavigationLink>;
 
   return <PageShell tone="investor">
     <section className="gtt-hero gtt-hero-left" aria-labelledby="investors-title">
@@ -75,6 +79,24 @@ export function ProfessionalInvestorsPage({ onNavigate }: { onNavigate?: Navigat
           <NavigationLink view="seo-professional-clients" onClick={() => onNavigate?.("seo-professional-clients")} className="gtt-text-link">What is a professional client?</NavigationLink>
         </p>
         <p className="gtt-hero-small">{seo.companyProfile.status}</p>
+      </div>
+    </section>
+
+    <section ref={benefitsRef} id="investor-benefits" className="gtt-section gtt-benefits gtt-card-motion" aria-labelledby="investor-benefits-title">
+      <div className="home-section-inner">
+        <SectionHeading id="investor-benefits-title" kicker={benefitsCopy.kicker} title={benefitsCopy.title} intro={benefitsCopy.body} />
+        <div className="gtt-card-grid">
+          {benefitsCopy.responsibilities!.map((item, index) => {
+            const Icon = benefitIcons[index];
+            const note = "note" in item ? item.note : null;
+            return <article className={`gtt-card gtt-benefit-card gtt-motion-card${note ? " gtt-benefit-card-featured" : ""}`} key={item.title} style={{ "--gtt-card-delay": `${(index % 3) * 90}ms` } as CSSProperties}>
+              <div className="gtt-benefit-card-top"><span className="gtt-card-icon gtt-motion-icon"><Icon size={22} aria-hidden="true" /></span><span className="gtt-benefit-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span></div>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              {note && <p className="gtt-benefit-note">{note}</p>}
+            </article>;
+          })}
+        </div>
       </div>
     </section>
 
