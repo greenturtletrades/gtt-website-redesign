@@ -32,6 +32,7 @@
       "https://www.tiktok.com/@greenturtletrades",
       "https://x.com/GreenTurtleT",
       "https://www.youtube.com/@GreenTurtleTrades",
+      "https://www.fintechscotland.com/fintech/green-turtle-trades/",
       "https://find-and-update.company-information.service.gov.uk/company/SC878660"
     ],
     "knowsAbout": [
@@ -259,6 +260,11 @@
     "/alternative-investment-platform"
   ],
   "companyProfile": {
+    "community": {
+      "name": "FinTech Scotland",
+      "profileUrl": "https://www.fintechscotland.com/fintech/green-turtle-trades/",
+      "statement": "Part of the FinTech Scotland community"
+    },
     "traders": "GTT is onboarding independent traders for its proposed copy trading platform. Approved MT4 and MT5 source broker accounts can be retained, subject to permission and compatibility. Records, strategy and risk are reviewed before any copying arrangement. Applying does not guarantee selection, a contract or investor capital.",
     "investors": "The proposed alternative investment platform is for UK professional clients only. GTT welcomes prospective client discussions, but the investment platform is not yet available. GTT provides verification, trade filtering, allocation calculations and reporting; client capital and execution sit with the designated broker, with investment management intended to sit with the regulated host firm. An enquiry does not establish eligibility.",
     "supportingProducts": "Turtle Analytics and trading journals support historical performance and risk review. The university competition uses virtual capital; competition results are distinct from a verified live trading record and from selection for the proposed investment service.",

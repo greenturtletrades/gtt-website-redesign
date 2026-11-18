@@ -3,6 +3,8 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('ass
  const {transformWithEsbuild}=await import('vite');
  {
  const root=path.resolve(__dirname,'..'), name=path.basename(path.dirname(root)), config=require(path.join(root,'seo.config.json'));
+ const community=config.companyProfile.community;
+ assert(config.organization.sameAs.includes(community.profileUrl),'community profile missing from company identity');
  const elements=[];
  class Element {constructor(tag){this.tag=tag;this.attrs={};}setAttribute(k,v){this.attrs[k]=v;}remove(){elements.splice(elements.indexOf(this),1);}}
  const document={title:'',head:{appendChild:e=>elements.push(e),querySelector:s=>elements.find(e=>{const m=s.match(/^(meta|link)\[(name|property|rel)="([^"]+)"\]$/);return m&&e.tag===m[1]&&e.attrs[m[2]]===m[3];}),querySelectorAll:s=>elements.filter(e=>e.tag==='meta'&&e.attrs.name==='keywords')},createElement:t=>new Element(t),getElementById:id=>elements.find(e=>e.id===id)};
@@ -36,6 +38,8 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('ass
  const graph=JSON.parse(head.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
  assert.equal(graph['@graph'].filter(n=>n['@type']==='Organization').length,1);
  assert.equal(graph['@graph'].find(n=>n['@type']==='Organization').description,config.organization.description);
+ assert(graph['@graph'].find(n=>n['@type']==='Organization').sameAs.includes(community.profileUrl),route+' missing community identity link');
+ assert(html.match(/<main class="seo-fallback">[\s\S]*?<\/main>/)[0].includes('href="'+community.profileUrl+'"'),route+' missing crawlable community profile link');
  assert.equal(graph['@graph'].find(n=>n['@id']===config.siteUrl+route+'#webpage').description,meta.description);
  assert(!JSON.stringify(graph).includes('SearchAction'));
  assert(!head.includes('name="keywords"'));
@@ -85,6 +89,7 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('ass
  assert.equal(fs.readFileSync(path.join(root,'public/llms.txt'),'utf8'),summary);
  assert.equal(fs.readFileSync(path.join(root,'build/llms.txt'),'utf8'),summary);
  assert(summary.includes(config.organization.description));
+ assert(summary.includes(community.profileUrl),'company summary missing community profile');
  assert(summary.includes('professional clients only'));
  assert(summary.includes('in development'));
  const robots=fs.readFileSync(path.join(root,'build/robots.txt'),'utf8');

@@ -1,8 +1,14 @@
 import { NavigationLink } from "../../seo/NavigationLink";
 import { BadgeCheck, Instagram, Linkedin, Mail, Youtube } from "lucide-react";
 import logo from "figma:asset/6f4515e0be3e9f42f43c7a32bab7fda8514f9833.png";
+import fintechScotlandLogo from "../../assets/fintech-scotland-white.svg";
+import "../../styles/footer.css";
 import type { ViewType } from "../../seo/routes";
 import { isInvestorPageLive } from "../../featureFlags";
+import seo from "../../../seo.config.json";
+
+const community = seo.companyProfile.community;
+const communityLinkLabel = `${seo.organization.name} on ${community.name}`;
 
 interface FooterProps {
   onNavigate?: (page: ViewType) => void;
@@ -79,6 +85,27 @@ export function Footer({ onNavigate }: FooterProps) {
                   </a>
                 );
               })}
+            </div>
+            <div className="mt-6">
+              <p className="text-slate-400 text-sm">
+                {community.statement}
+              </p>
+              <a
+                href={community.profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${communityLinkLabel} (opens in a new tab)`}
+                className="gtt-footer-community-link"
+              >
+                <img
+                  src={fintechScotlandLogo}
+                  alt={communityLinkLabel}
+                  width="168"
+                  height="46"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
             </div>
           </div>
 

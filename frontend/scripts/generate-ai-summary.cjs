@@ -5,6 +5,7 @@ const seo = require('../seo.config.json');
 function buildAiSummary() {
   const profile = seo.companyProfile;
   const coverage = seo.organization.subjectOf;
+  const community = profile.community;
   return [
     '# Green Turtle Trades', '',
     '> ' + seo.organization.description, '',
@@ -17,6 +18,8 @@ function buildAiSummary() {
     ...Object.entries(profile.officialPages).map(([label, route]) => `- [${label}](${seo.siteUrl}${route})`),
     '- [Competition application](https://comp.turtletrades.co.uk)',
     '- [Registered legal entity](https://find-and-update.company-information.service.gov.uk/company/' + seo.organization.identifier + ')', '',
+    '## Community profile', '',
+    `${community.statement}. [${seo.organization.name} on ${community.name}](${community.profileUrl}).`, '',
     '## Independent competition coverage', '',
     `[${coverage.headline}](${coverage.url}) — ${coverage.publisher.name}, ${coverage.datePublished}. This coverage concerns the university competition; it is not an endorsement of the proposed investment service.`, '',
     '## Names and interpretation', '',

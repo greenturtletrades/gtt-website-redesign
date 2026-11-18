@@ -38,6 +38,10 @@ Turtle Analytics and trading journals support historical performance and risk re
 - [Competition application](https://comp.turtletrades.co.uk)
 - [Registered legal entity](https://find-and-update.company-information.service.gov.uk/company/SC878660)
 
+## Community profile
+
+Part of the FinTech Scotland community. [Green Turtle Trades on FinTech Scotland](https://www.fintechscotland.com/fintech/green-turtle-trades/).
+
 ## Independent competition coverage
 
 [Edinburgh student-led investment competition launches](https://theedinburghreporter.co.uk/2026/10/edinburgh-student-led-investment-competition-launches/) — The Edinburgh Reporter, 2026-10-05. This coverage concerns the university competition; it is not an endorsement of the proposed investment service.

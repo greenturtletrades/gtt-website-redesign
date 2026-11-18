@@ -16,6 +16,7 @@ function buildFallback(route) {
   const paragraphs = page ? [page.intro] : copy?.paragraphs || [metadata.description];
   const sections = page?.sections || copy?.sections || [];
   const faqs = page?.faqs || [];
+  const community = seo.companyProfile.community;
   const links = Object.entries(seo.companyProfile.officialPages)
     .filter(([, target]) => seo.routes[target])
     .map(([label, target]) => `<li><a href="${escape(target)}">${escape(label)}</a></li>`).join("\n");
@@ -28,7 +29,8 @@ ${(section.responsibilities || []).map(role => `<article><h3>${escape(role.title
 ${section.comparison ? `<table><caption>How the proposed GTT model compares</caption><thead><tr><th scope="col">Feature</th><th scope="col">Retail copy trading*</th><th scope="col">Proposed GTT model</th></tr></thead><tbody>${section.comparison.map(row => `<tr><th scope="row">${escape(row.topic)}</th><td>${escape(row.retail)}</td><td>${escape(row.gtt)}</td></tr>`).join("")}</tbody></table><p>*An illustrative comparison. Retail platforms vary in eligibility, discretion, account structure and risk controls; check each provider’s actual terms.</p>` : ""}
 ${(section.links || []).map(link => `<p><a href="${escape(link.href)}">${escape(link.label)}</a>${link.description ? ` — ${escape(link.description)}` : ""}</p>`).join("")}</section>`).join("\n")}
 ${faqs.map(faq => `<section><h2>${escape(faq.question)}</h2><p>${escape(faq.answer)}</p></section>`).join("\n")}
-<section><h2>Green Turtle Trades pages</h2><ul>${links}</ul></section></main>`;
+<section><h2>Green Turtle Trades pages</h2><ul>${links}</ul></section>
+<section><h2>${escape(community.name)} community</h2><p>${escape(community.statement)}. <a href="${escape(community.profileUrl)}" target="_blank" rel="noopener noreferrer">${escape(seo.organization.name)} on ${escape(community.name)}</a></p></section></main>`;
 }
 
 function writePages() {

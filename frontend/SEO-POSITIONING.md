@@ -35,6 +35,8 @@ GTT provides technology and trader review. Client capital and execution sit with
 
 ## Shared sources
 
+FinTech Scotland update, 18 November 2026: the company's [community profile](https://www.fintechscotland.com/fintech/green-turtle-trades/) links back to the canonical GTT website. Its URL is included in Organization `sameAs` in initial and runtime structured data. `companyProfile.community` supplies the footer image link, descriptive image alt text, generated HTML profile link and supplementary company summary. The footer uses FinTech Scotland's unmodified [official white logo](https://www.fintechscotland.com/wp-content/themes/UD-Fintech/images/logo/fts-logo--white.svg), stored locally. The production build, 34-route SEO/HTTP checks and desktop/mobile footer checks passed. Production deployment and Google indexing remain unverified. The profile is a community listing, with no ranking or investment-service endorsement claim.
+
 - `seo.config.json`: titles, descriptions, company schema, audiences, availability, indexable URLs and AI-summary inputs.
 - `page-copy.json`: primary-page introductions and audience resource sections. React and generated route HTML read the same new resource content.
 - `seo-content.json`: guide articles and FAQs, shared by React, generated HTML and FAQ schema.

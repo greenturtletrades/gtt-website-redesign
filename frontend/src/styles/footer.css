@@ -1,0 +1,23 @@
+.gtt-footer-community-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 12px;
+  padding: 8px 0;
+  border-radius: 4px;
+}
+
+.gtt-footer-community-link:hover {
+  opacity: 0.8;
+}
+
+.gtt-footer-community-link:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 6px;
+}
+
+.gtt-footer-community-link img {
+  display: block;
+  width: 168px;
+  max-width: 100%;
+  height: auto;
+}
