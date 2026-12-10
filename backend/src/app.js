@@ -16,6 +16,7 @@ const { buildTrading212TradesFromHistory } = require("./services/trading212");
 const { registerAccountRoutes } = require("./routes/account-routes");
 const { registerAdminRoutes } = require("./routes/admin-routes");
 const { registerApplicationRoutes } = require("./routes/application-routes");
+const { registerInvestorPilotRoutes } = require("./routes/investor-pilot-routes");
 const { registerAnalyticsRoutes } = require("./routes/analytics-routes");
 const { registerStripeWebhookRoute, registerBillingRoutes } = require("./routes/billing-routes");
 const { registerIntegrationRoutes } = require("./routes/integrations-routes");
@@ -2349,6 +2350,8 @@ registerPublicRoutes(app, {
   sendEmail,
   env: process.env,
 });
+
+registerInvestorPilotRoutes(app, { prisma, sendEmail, env: process.env, rateLimit });
 
 registerApplicationRoutes(app, {
   prisma,

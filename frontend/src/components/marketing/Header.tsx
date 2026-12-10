@@ -18,7 +18,7 @@ interface HeaderProps {
 const navLinks: { label: string; view: ViewType; icon: LucideIcon; activeViews: ViewType[] }[] = [
   { label: "For Traders", view: "traders", icon: TrendingUp, activeViews: ["traders", "trader-apply"] },
   ...(isInvestorPageLive
-    ? [{ label: "For Investors", view: "professional-investors" as ViewType, icon: Landmark, activeViews: ["professional-investors", "investor-enquire"] as ViewType[] }]
+    ? [{ label: "For Investors", view: "professional-investors" as ViewType, icon: Landmark, activeViews: ["professional-investors", "investor-pilot"] as ViewType[] }]
     : []),
   { label: "Analytics", view: "turtle-analytics", icon: Brain, activeViews: ["turtle-analytics"] },
   { label: "Competition", view: "turtle-traders", icon: Trophy, activeViews: ["turtle-traders"] },

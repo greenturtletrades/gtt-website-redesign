@@ -23,7 +23,7 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
             </div>
             <div>
               <h1 className="text-slate-900 text-2xl sm:text-3xl">Privacy Policy</h1>
-              <p className="text-slate-600 text-sm">Last Updated: 3 Nov 2026</p>
+              <p className="text-slate-600 text-sm">Last Updated: 10 Dec 2026</p>
             </div>
           </div>
         </div>
@@ -82,6 +82,11 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
                   <li><strong>MetaTrader Information:</strong> MT4/MT5 account username (for trade synchronization)</li>
                   <li><strong>Profile Information:</strong> Any additional information you choose to provide</li>
                 </ul>
+              </div>
+
+              <div>
+                <h3 className="text-slate-900 font-medium mb-2">Professional Investor Pilot PDF Requests</h3>
+                <p className="text-xs">When you request the Professional Investor Pilot PDF, we collect your name, company and email address to send the document and a welcome email. We retain a record of your request and email sending status. Our email provider, Resend, processes your address and message to deliver the email. Requesting the PDF does not subscribe you to a marketing mailing list. You can contact us to request deletion of your details.</p>
               </div>
 
               {/* Trading Data */}

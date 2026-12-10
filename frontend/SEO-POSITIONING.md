@@ -1,5 +1,7 @@
 # Current SEO positioning and implementation
 
+Update prepared 10 December 2026: investor calls to action now lead to the Professional Investor Pilot PDF request at `/professional-investors/pilot`. A three-field form replaces the former investor enquiry screen, and the old `/professional-investors/enquire` URL redirects to it. The new form route stays `noindex, follow` and outside the sitemap. Both guide links and generated HTML point to the PDF request. The backend sends the supplied PDF with a welcome email and stores request/delivery records. This replaces the earlier enquiry CTA and form journey described in the historical sections below. Deployment requires the companion backend change, its new database migration and existing Resend configuration; local checks do not establish publication or inbox delivery.
+
 Documentation consolidated on 16 November 2026. Audience/content work was prepared on 2 November and analytics work on 3 November. This guide consolidates the earlier October stage reports. Use it with [deployment instructions](SEO-DEPLOYMENT.md) and [measurement configuration](ANALYTICS.md).
 
 ## Working copy and publication status

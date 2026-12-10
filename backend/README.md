@@ -39,6 +39,18 @@ The trader application and investor enquiry forms need a file bucket and a few n
 setup (Postgres and a local bucket with Docker), see `../redesign-docs/README.md`, section *How to run it*. For the
 API and database details, see `../redesign-docs/02-backend-build-guide.md`.
 
+## Professional Investor Pilot PDF (10 December 2026)
+
+`POST /api/investor/pilot` accepts `fullName`, `company`, `email` and a UUID v4 `requestId`. The website supplies and reuses the request ID on retries. Requests are stored in `InvestorPilotRequest`; success is confirmed only after Resend accepts the email and its message ID is saved. An already accepted request returns its original acknowledgement without sending again. The existing public-form rate limit applies.
+
+Before deploying, run `npm ci`, `npx prisma generate` and `npx prisma migrate deploy` in this backend. Migration `20261210170000_investor_pilot_requests` creates the new request table. Deploy this backend together with the updated frontend; its production `VITE_API_BASE` must point here.
+
+Delivery uses the existing `RESEND_API_KEY` and `EMAIL_FROM` (a verified sender). `INVESTOR_PILOT_REPLY_TO` optionally overrides the default `contact@greenturtletraders.co.uk`. `ENQUIRIES_NOTIFY_TO`, falling back to `EMAIL_NOTIFY_TO`, receives a separate notification containing the requester's details after their email is accepted. No mailing-list subscription is created.
+
+The exact supplied PDF is bundled at `assets/Professional Investor Pilot.pdf`, outside the public website assets. Include it in the backend deployment. Replace that file to update future attachments. The HTML and plain-text welcome are authored in `src/services/investor-pilot.js`; replies invite the recipient to describe their team's strategy or market interests. Resend idempotency keys protect retries while an acknowledgement is pending; a saved provider ID also suppresses later retries. Records indicate provider acceptance, not final inbox delivery. Resend documents attachments in its [send API](https://resend.com/docs/api-reference/emails/send-email).
+
+`npm test` covers exact PDF bytes, validation, escaped emails, configuration errors, provider failures, retries, persistence and the email adapter. Tests mock delivery and send no real messages. Production still requires the migration, both service deployments and a real delivery check with the intended sender.
+
 ## Runtime Neighbors
 
 - The React frontend in `../frontend/` calls this backend directly.

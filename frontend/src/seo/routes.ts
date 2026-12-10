@@ -4,7 +4,7 @@ export type ViewType =
   | "traders"
   | "trader-apply"
   | "professional-investors"
-  | "investor-enquire"
+  | "investor-pilot"
   | "faqs"
   | "turtle-analytics"
   | "turtle-traders"
@@ -43,6 +43,7 @@ export type ViewType =
 export const SITE_URL = "https://greenturtletraders.co.uk";
 
 const redirectPaths: Record<string, string> = {
+  "/professional-investors/enquire": "/professional-investors/pilot",
   "/about-us": "/about",
   "/what-is-green-turtle-trades": "/green-turtle-trades",
   "/green-turtle-traders": "/green-turtle-trades",
@@ -64,7 +65,7 @@ export const viewPaths: Partial<Record<ViewType, string>> = {
   traders: "/traders",
   "trader-apply": "/traders/apply",
   "professional-investors": "/professional-investors",
-  "investor-enquire": "/professional-investors/enquire",
+  "investor-pilot": "/professional-investors/pilot",
   faqs: "/faqs",
   "turtle-analytics": "/turtle-analytics",
   "turtle-traders": "/university-competition",

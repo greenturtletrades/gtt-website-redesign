@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { Activity, AlertTriangle, ArrowRight, BarChart3, Building2, Cpu, Landmark, Layers, ShieldCheck, SlidersHorizontal, Wallet } from "lucide-react";
+import { Activity, AlertTriangle, ArrowRight, BarChart3, Building2, Cpu, FileText, Landmark, Layers, ShieldCheck, SlidersHorizontal, Wallet } from "lucide-react";
 import type { ViewType } from "../../seo/routes";
 import { NavigationLink } from "../../seo/NavigationLink";
 import seo from "../../../seo.config.json";
@@ -64,7 +64,7 @@ const investorFaqs: FaqItem[] = [
 export function ProfessionalInvestorsPage({ onNavigate }: { onNavigate?: Navigate }) {
   const [includeVat, setIncludeVat] = useState(false);
   const benefitsRef = useCardReveal();
-  const enquireButton = <NavigationLink view="investor-enquire" className="home-brand-button gtt-button-investor" onClick={() => onNavigate?.("investor-enquire")}>Discuss the proposed service<ArrowRight size={18} aria-hidden="true" /></NavigationLink>;
+  const pilotButton = <NavigationLink view="investor-pilot" className="home-brand-button gtt-button-investor" onClick={() => onNavigate?.("investor-pilot")}>Get the Professional Investor Pilot PDF<FileText size={18} aria-hidden="true" /></NavigationLink>;
 
   return <PageShell tone="investor">
     <section className="gtt-hero gtt-hero-left" aria-labelledby="investors-title">
@@ -74,7 +74,7 @@ export function ProfessionalInvestorsPage({ onNavigate }: { onNavigate?: Navigat
         <p className="gtt-hero-lead">
           {copy["/professional-investors"].paragraphs[0]}
         </p>
-        <div className="gtt-hero-actions">{enquireButton}</div>
+        <div className="gtt-hero-actions">{pilotButton}</div>
         <p className="gtt-hero-help">
           <NavigationLink view="seo-professional-clients" onClick={() => onNavigate?.("seo-professional-clients")} className="gtt-text-link">What is a professional client?</NavigationLink>
         </p>
@@ -106,7 +106,7 @@ export function ProfessionalInvestorsPage({ onNavigate }: { onNavigate?: Navigat
       <div className="home-section-inner">
         <SectionHeading id="journey-title" kicker="Your journey" title="From enquiry to reporting" />
         <StepTimeline steps={journeySteps} />
-        <div className="gtt-hero-actions" style={{ marginTop: 48 }}>{enquireButton}</div>
+        <div className="gtt-hero-actions" style={{ marginTop: 48 }}>{pilotButton}</div>
       </div>
     </section>
 
@@ -208,11 +208,11 @@ export function ProfessionalInvestorsPage({ onNavigate }: { onNavigate?: Navigat
     </section>
 
     <CtaBand
-      title="Open to client discussions"
-      text="We welcome conversations with prospective UK professional clients about their investment interests and the proposed service."
-      small="The investment platform is in development and is not yet available."
+      title="Explore the Professional Investor Pilot"
+      text="Get the PDF for an introduction to the planned pilot, a worked strategy comparison and a manager review worksheet."
+      small="The planned pilot uses demonstration records. No funding or investment commitment is required."
     >
-      {enquireButton}
+      {pilotButton}
     </CtaBand>
     <Footer onNavigate={onNavigate} />
   </PageShell>;

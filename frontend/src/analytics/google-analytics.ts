@@ -17,7 +17,7 @@ let guarded = false;
 let paused = false;
 let sessionConsent: { choice: AnalyticsConsent; expires: number } | null = null;
 const leadDefinitions = {
-  investor_enquiry: { event: "investor_enquiry_submitted", path: "/professional-investors/enquire", title: "Investor enquiry completed" },
+  investor_pilot: { event: "investor_pilot_submitted", path: "/professional-investors/pilot", title: "Investor pilot PDF requested" },
   trader_application: { event: "trader_application_submitted", path: "/traders/apply", title: "Trader application completed" },
 } as const;
 type LeadType = keyof typeof leadDefinitions;

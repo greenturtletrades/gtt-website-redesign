@@ -6,7 +6,7 @@ function getResend() {
   return new Resend(key);
 }
 
-async function sendEmail({ to, subject, html, text, replyTo }) {
+async function sendEmail({ to, subject, html, text, replyTo, attachments, idempotencyKey }) {
   const resend = getResend();
   if (!resend) {
     console.warn("RESEND_API_KEY missing; skipping email send.");
@@ -23,7 +23,8 @@ async function sendEmail({ to, subject, html, text, replyTo }) {
     ...(replyTo ? { replyTo } : {}),
     ...(html ? { html } : {}),
     ...(text ? { text } : {}),
-  });
+    ...(attachments ? { attachments } : {}),
+  }, idempotencyKey ? { idempotencyKey } : undefined);
 }
 
 module.exports = { sendEmail };

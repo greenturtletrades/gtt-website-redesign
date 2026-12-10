@@ -305,6 +305,19 @@ model TraderApplicationFile {
   @@index([applicationId])
 }
 
+model InvestorPilotRequest {
+  id                String   @id @default(cuid())
+  requestId         String   @unique
+  fullName          String
+  company           String
+  email             String
+  providerMessageId String?
+  sentAt            DateTime?
+  createdAt         DateTime @default(now())
+
+  @@index([email])
+}
+
 model InvestorEnquiry {
   id                 String                   @id @default(cuid())
   fullName           String

@@ -1,5 +1,7 @@
 # SEO deployment handover
 
+10 December 2026 update: deploy the investor pilot PDF backend change and run its Prisma generate/migrate steps before releasing the new frontend. See [backend setup](../backend/README.md). The PDF-request route is `/professional-investors/pilot`; `/professional-investors/enquire` redirects to it. Confirm the three-field form, the original PDF attachment and the welcome email on a controlled real submission after deployment. Earlier enquiry-form checks below are historical.
+
 Updated 16 November 2026. Use with [current SEO positioning](SEO-POSITIONING.md) and [website measurement](ANALYTICS.md). This is the current redesign handover; the separate landing-page handover is a legacy reference.
 
 Release authorisation: on 16 November 2026, the owner authorised pushing the reviewed updates directly to the respective GitHub repositories’ `main` branches. This supersedes the earlier local-only hold. A GitHub push does not by itself verify the production deployment, hosting redirects or Search Console results.
@@ -71,4 +73,4 @@ The 28 October URL audit recorded a non-resolving `www` hostname and a `turtletr
 
 The earlier public checks found three competition aliases, `/traders-leaderboard`, `/green-turtle-traders` and `/what-is-green-turtle-trades` returning homepage HTML rather than the intended HTTP redirects. The existing `public/_redirects` rules and `start:seo` server pass local checks; confirm the actual frontend service applies them. The HTTP homepage already redirects to HTTPS.
 
-Keep `/traders/apply` and `/professional-investors/enquire` intentionally noindex. Inspect the canonical destinations and updated guides in Search Console, check sitemap processing and capture a dated UK/non-brand baseline. Verify the existing enquiry/application events and key-event settings against actual successful submissions. Working research notes, outreach drafts and supplied Analytics snapshots are maintained separately from this public source repository.
+Keep `/traders/apply` and `/professional-investors/pilot` intentionally noindex. Inspect the canonical destinations and updated guides in Search Console, check sitemap processing and capture a dated UK/non-brand baseline. Verify the existing enquiry/application events and key-event settings against actual successful submissions. Working research notes, outreach drafts and supplied Analytics snapshots are maintained separately from this public source repository.

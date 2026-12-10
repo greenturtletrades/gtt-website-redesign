@@ -11,7 +11,7 @@ import { AboutPage } from "./components/marketing/AboutPage";
 import { ContactPage } from "./components/marketing/ContactPage";
 import { FaqsPage } from "./components/marketing/FaqsPage";
 import { Header } from "./components/marketing/Header";
-import { InvestorEnquiryPage } from "./components/marketing/InvestorEnquiryPage";
+import { InvestorPilotPage } from "./components/marketing/InvestorPilotPage";
 import { LandingPage } from "./components/marketing/LandingPage";
 import { ProfessionalInvestorsPage } from "./components/marketing/ProfessionalInvestorsPage";
 import { SeoContentPage } from "./components/marketing/SeoContentPage";
@@ -489,7 +489,7 @@ export default function App() {
   };
 
   // Until the investor page is signed off, its addresses fall back to the homepage.
-  const isInvestorView = currentView === "professional-investors" || currentView === "investor-enquire";
+  const isInvestorView = currentView === "professional-investors" || currentView === "investor-pilot";
   const showLanding = currentView === "landing" || (isInvestorView && !isInvestorPageLive);
 
   return (
@@ -524,8 +524,8 @@ export default function App() {
         <ProfessionalInvestorsPage onNavigate={navigateToView} />
       )}
 
-      {!isAdminRoute && isInvestorPageLive && currentView === "investor-enquire" && (
-        <InvestorEnquiryPage onNavigate={navigateToView} />
+      {!isAdminRoute && isInvestorPageLive && currentView === "investor-pilot" && (
+        <InvestorPilotPage onNavigate={navigateToView} />
       )}
 
       {!isAdminRoute && currentView === "faqs" && (

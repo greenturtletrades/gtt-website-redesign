@@ -1,12 +1,12 @@
 # Green Turtle Trades
 
-> Green Turtle Trades Limited is an Edinburgh company developing an alternative investment platform for UK professional clients and copy trading technology for independent traders. GTT reviews trading records, filters trade instructions and calculates investor allocations for execution at its designated broker. Investment management is intended to sit with the regulated host firm. We are onboarding traders now and welcome discussions with prospective UK professional clients. The investment platform is in development and is not yet available.
+> Green Turtle Trades Limited is an Edinburgh company developing an alternative investment platform for UK professional clients and copy trading technology for independent traders. GTT reviews trading records, filters trade instructions and calculates investor allocations for execution at its designated broker. Investment management is intended to sit with the regulated host firm. Trader onboarding, professional investor design partnerships and waitlist registration are open. Help shape the platform while it is in development. Live investing is not open yet.
 
 Legal entity: Green Turtle Trades Limited. Company number: SC878660.
 
 ## Current availability
 
-We are onboarding traders now and welcome discussions with prospective UK professional clients. The investment platform is in development and is not yet available.
+Trader onboarding, professional investor design partnerships and waitlist registration are open. Help shape the platform while it is in development. Live investing is not open yet.
 
 ## Traders
 
@@ -14,7 +14,7 @@ GTT is onboarding independent traders for its proposed copy trading platform. Ap
 
 ## Professional investors
 
-The proposed alternative investment platform is for UK professional clients only. GTT welcomes prospective client discussions, but the investment platform is not yet available. GTT provides verification, trade filtering, allocation calculations and reporting; client capital and execution sit with the designated broker, with investment management intended to sit with the regulated host firm. An enquiry does not establish eligibility.
+The proposed alternative investment platform is for UK professional clients only. GTT welcomes professional investor design partners and waitlist registrations ahead of future investment access. Live investing is not open yet. GTT provides verification, trade filtering, allocation calculations and reporting; client capital and execution sit with the designated broker, with investment management intended to sit with the regulated host firm. An enquiry does not establish eligibility.
 
 ## Supporting products
 

@@ -6,7 +6,7 @@
       "eyebrow": "Company",
       "description": "Green Turtle Trades: Edinburgh alternative investment and copy trading technology for professional clients and independent traders. Platform in development.",
       "keywords": "green turtle trades, green turtle traders, Green Turtle Trades Limited, Green Turtle Traders UK, green turtle trading platform, SC878660, UK trading analytics platform, verified trader platform, Turtle Analytics",
-      "intro": "Green Turtle Trades Limited is an Edinburgh company developing an alternative investment platform for UK professional clients and copy trading technology for independent traders. GTT reviews trading records, filters trade instructions and calculates investor allocations for execution at its designated broker. Investment management is intended to sit with the regulated host firm. We are onboarding traders now and welcome discussions with prospective UK professional clients. The investment platform is in development and is not yet available.",
+      "intro": "Green Turtle Trades Limited is an Edinburgh company developing an alternative investment platform for UK professional clients and copy trading technology for independent traders. GTT reviews trading records, filters trade instructions and calculates investor allocations for execution at its designated broker. Investment management is intended to sit with the regulated host firm. Trader onboarding, professional investor design partnerships and waitlist registration are open. Help shape the platform while it is in development. Live investing is not open yet.",
       "sections": [
         {
           "title": "Independent traders and professional investors",
@@ -40,7 +40,7 @@
       "faqs": [
         {
           "question": "What is Green Turtle Trades?",
-          "answer": "Green Turtle Trades Limited is an Edinburgh company developing an alternative investment platform for UK professional clients and copy trading technology for independent traders. GTT reviews trading records, filters trade instructions and calculates investor allocations for execution at its designated broker. Investment management is intended to sit with the regulated host firm. We are onboarding traders now and welcome discussions with prospective UK professional clients. The investment platform is in development and is not yet available."
+          "answer": "Green Turtle Trades Limited is an Edinburgh company developing an alternative investment platform for UK professional clients and copy trading technology for independent traders. GTT reviews trading records, filters trade instructions and calculates investor allocations for execution at its designated broker. Investment management is intended to sit with the regulated host firm. Trader onboarding, professional investor design partnerships and waitlist registration are open. Help shape the platform while it is in development. Live investing is not open yet."
         },
         {
           "question": "Who is the proposed investment service for?",
@@ -48,7 +48,7 @@
         },
         {
           "question": "Is the investment service already available?",
-          "answer": "We are onboarding traders now and welcome discussions with prospective UK professional clients. The investment platform is in development and is not yet available."
+          "answer": "Trader onboarding, professional investor design partnerships and waitlist registration are open. Help shape the platform while it is in development. Live investing is not open yet."
         },
         {
           "question": "What do traders submit?",
@@ -602,7 +602,7 @@
         },
         {
           "question": "Is investment access live?",
-          "answer": "We are onboarding traders now and welcome discussions with prospective UK professional clients. The investment platform is in development and is not yet available. An enquiry does not establish eligibility."
+          "answer": "Trader onboarding, professional investor design partnerships and waitlist registration are open. Help shape the platform while it is in development. Live investing is not open yet. An enquiry does not establish eligibility."
         }
       ],
       "route": "/trader-marketplace"
@@ -617,7 +617,7 @@
       "sections": [
         {
           "title": "Who the proposed service is for",
-          "body": "We are onboarding independent traders and welcome discussions with prospective UK professional clients. Trader review considers your history, strategy and risk control; professional client assessment is a separate process. The investment platform is in development and is not yet available. Applying as a trader does not guarantee selection, a contract or investor capital.",
+          "body": "We are onboarding independent traders and welcome discussions with prospective UK professional clients. Trader review considers your history, strategy and risk control; professional client assessment is a separate process. Professional investors can help shape the platform as design partners or join our waitlist for future investment access. Live investing is not open yet. Applying as a trader does not guarantee selection, a contract or investor capital.",
           "links": [
             {
               "label": "Trader onboarding and proposed remuneration",
@@ -737,7 +737,7 @@
         },
         {
           "question": "Can I invest through GTT today?",
-          "answer": "We are onboarding traders now and welcome discussions with prospective UK professional clients. The investment platform is in development and is not yet available. A discussion does not establish eligibility or commit you to investing."
+          "answer": "Trader onboarding, professional investor design partnerships and waitlist registration are open. Help shape the platform while it is in development. Live investing is not open yet. A discussion does not establish eligibility or commit you to investing."
         },
         {
           "question": "Does verification guarantee my investment result?",
@@ -1366,7 +1366,7 @@
       "sections": [
         {
           "title": "What can be discussed today and what remains proposed",
-          "body": "GTT is accepting trader applications and prospective UK professional-client discussions. The published trader process asks for a CV, broker statements and trade history. The investment platform is in development and is not yet available. The broader assessment, allocation and monitoring framework below sets out questions and intended responsibilities; it is not evidence that every control is implemented or that a strategy has passed. For a particular review, the actual checks completed, unresolved exceptions, reviewer and date would need to be recorded separately. GTT is reviewing independent traders; that wording does not mean an external auditor has certified the results.",
+          "body": "GTT is accepting trader applications and prospective UK professional-client discussions. The published trader process asks for a CV, broker statements and trade history. Professional investors can help shape the platform as design partners or join our waitlist for future investment access. Live investing is not open yet. The broader assessment, allocation and monitoring framework below sets out questions and intended responsibilities; it is not evidence that every control is implemented or that a strategy has passed. For a particular review, the actual checks completed, unresolved exceptions, reviewer and date would need to be recorded separately. GTT is reviewing independent traders; that wording does not mean an external auditor has certified the results.",
           "links": [
             {
               "label": "Current service status and investor discussions",
@@ -1485,8 +1485,8 @@
           ],
           "links": [
             {
-              "label": "Discuss the proposed professional-client service",
-              "href": "/professional-investors/enquire"
+              "label": "Get the Professional Investor Pilot PDF",
+              "href": "/professional-investors/pilot"
             }
           ]
         },
@@ -1874,7 +1874,7 @@
         },
         {
           "title": "How this applies to GTT",
-          "body": "GTT’s proposed investment service is for UK professional clients only. We are onboarding traders now and welcome discussions with prospective UK professional clients. The investment platform is in development and is not yet available. Client assessment and investment management are intended to sit with the regulated host firm before any allocation is accepted.",
+          "body": "GTT’s proposed investment service is for UK professional clients only. Trader onboarding, professional investor design partnerships and waitlist registration are open. Help shape the platform while it is in development. Live investing is not open yet. Client assessment and investment management are intended to sit with the regulated host firm before any allocation is accepted.",
           "links": [
             {
               "label": "Explore the proposed investor service",
@@ -1951,15 +1951,15 @@
         },
         {
           "title": "What to discuss before an allocation",
-          "body": "A prospective client should understand the trading approach, how the record was checked, loss and execution risks, total costs, strategy capacity and the reporting available. Professional client categorisation and suitability assessment are part of the proposed onboarding process. The investment platform is not yet available; a discussion does not commit you to an allocation or establish eligibility.",
+          "body": "A prospective client should understand the trading approach, how the record was checked, loss and execution risks, total costs, strategy capacity and the reporting available. Professional client categorisation and suitability assessment are part of the proposed onboarding process. Professional investors can become design partners or join our waitlist while we prepare for investment access. A discussion does not commit you to an allocation or establish eligibility.",
           "links": [
             {
               "label": "Professional client categorisation — FCA Handbook references",
               "href": "/professional-clients"
             },
             {
-              "label": "Discuss the proposed service",
-              "href": "/professional-investors/enquire"
+              "label": "Get the Professional Investor Pilot PDF",
+              "href": "/professional-investors/pilot"
             }
           ]
         }
@@ -1979,7 +1979,7 @@
         },
         {
           "question": "Can I discuss the service before launch?",
-          "answer": "We are onboarding traders now and welcome discussions with prospective UK professional clients. The investment platform is in development and is not yet available. An enquiry does not establish eligibility or commit you to investing."
+          "answer": "Trader onboarding, professional investor design partnerships and waitlist registration are open. Help shape the platform while it is in development. Live investing is not open yet. An enquiry does not establish eligibility or commit you to investing."
         }
       ]
     }

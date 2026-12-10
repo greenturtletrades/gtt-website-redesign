@@ -62,7 +62,7 @@ const assert = require("node:assert/strict");
     visit.window.history.pushState({}, "", route);
     assert.equal(visit.navigation.at(-1).disabled, false, route);
   }
-  for (const route of ["/traders/apply", "/professional-investors/enquire", "/contact", "/turtle-analytics", "/admin", "/unknown", "/?reset=secret", "/traders?email=someone@example.com"]) {
+  for (const route of ["/traders/apply", "/professional-investors/pilot", "/contact", "/turtle-analytics", "/admin", "/unknown", "/?reset=secret", "/traders?email=someone@example.com"]) {
     visit.window.history.pushState({}, "", route);
     assert.equal(visit.navigation.at(-1).disabled, true, "Disabled before history listeners: " + route);
     visit.api.syncAnalytics(); assert.equal(visit.window[flag], true);
@@ -102,7 +102,7 @@ const assert = require("node:assert/strict");
   assert.equal(crossTab.window[flag], true);
 
   for (const [type, route, event] of [
-    ["investor_enquiry", "/professional-investors/enquire", "investor_enquiry_submitted"],
+    ["investor_pilot", "/professional-investors/pilot", "investor_pilot_submitted"],
     ["trader_application", "/traders/apply", "trader_application_submitted"],
   ]) {
     const completion = create({ route, saved: preference("accepted"), inputs: true });
